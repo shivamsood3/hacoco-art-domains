@@ -49,7 +49,11 @@ export async function GET() {
   }
 
   if (site.slug === "advisory") {
-    paths.push("/team");
+    paths.push(
+      "/team",
+      "/hotel-advisory",
+      ...hospitalityServices.map((service) => `/hotel-advisory/${service.slug}`),
+    );
   }
 
   const urls = paths

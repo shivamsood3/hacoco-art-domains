@@ -134,7 +134,7 @@ export function SiteHeader({ site, activePath }: SiteChromeProps) {
         </nav>
 
         <Link className="primary-button hidden sm:inline-flex" href="/contact">
-          {site.slug === "advisory" ? "Trade Desk" : site.navCtaLabel}
+          {site.slug === "advisory" ? "Hotel Desk" : site.navCtaLabel}
         </Link>
       </div>
 

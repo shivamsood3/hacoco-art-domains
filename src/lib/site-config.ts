@@ -210,6 +210,11 @@ const realEstateImages = [
   "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85",
 ] as const;
 
+const hotelImages = {
+  exterior: "/images/hospitality/hotel-exterior.png",
+  lobby: "/images/hospitality/hotel-lobby.png",
+} as const;
+
 const realEstateTrustStrip = [
   {
     kicker: "Access",
@@ -863,6 +868,271 @@ export const siteConfigs: Record<string, SiteConfig> = {
   },
   "hacocoadvisory.com": {
     slug: "advisory",
+    vertical: "real-estate",
+    primaryDomain: "hacocoadvisory.com",
+    hostAliases: [
+      "www.hacocoadvisory.com",
+      "hacocoadvisory.local",
+      "hacocoadvisory.localhost",
+    ],
+    brand: {
+      name: "Hacoco Advisory",
+      eyebrow: "Hotel Advisory & Transactions",
+    },
+    seo: {
+      title: "Hotel Advisory, M&A & Acquisitions | Hacoco Advisory",
+      description:
+        "Hotel advisory for owners, investors, developers and operators across acquisitions, greenfield and brownfield development, M&A, valuation and on-ground execution in India.",
+      keywords: [
+        "hotel advisory India",
+        "hotel acquisition advisory",
+        "hotel sale advisory",
+        "hotel M&A advisory",
+        "hotel valuation advisory",
+        "greenfield hotel development",
+        "brownfield hotel acquisition",
+        "hotel feasibility advisory",
+        "hotel asset advisory",
+        "hospitality investment advisory",
+      ],
+      ogImage: hotelImages.exterior,
+      serviceAreas: ["India", "Delhi NCR", "Selected Indian markets"],
+    },
+    navigation: [
+      { label: "Services", href: "/hotel-advisory" },
+      { label: "Acquisitions", href: "/hotel-advisory/hotel-acquisitions" },
+      { label: "M&A & Valuation", href: "/hotel-advisory/hotel-ma" },
+      { label: "Team", href: "/team" },
+      { label: "Process", href: "#process" },
+      { label: "Contact", href: "#lead-form" },
+    ],
+    navCtaLabel: "Discuss a Hotel Mandate",
+    hero: {
+      eyebrow: "Hotel advisory across the transaction lifecycle",
+      title: "Hotel decisions need operating context and transaction judgement.",
+      description:
+        "Hacoco Advisory works with hotel owners, investors, developers and operators on acquisitions, dispositions, greenfield and brownfield projects, M&A, valuation and on-ground execution.",
+      ctas: [
+        { label: "Discuss a Hotel Mandate", href: "#lead-form", variant: "primary" },
+        { label: "Explore Hotel Services", href: "#focus", variant: "secondary" },
+      ],
+      metrics: [
+        { value: "01", label: "Hotel specialist desk" },
+        { value: "02", label: "Buy-side and sell-side" },
+        { value: "06", label: "Mandate-led services" },
+      ],
+      image: {
+        src: hotelImages.exterior,
+        alt: "Hotel exterior with a landscaped arrival court",
+        eyebrow: "Hotel & Hospitality",
+        captionTitle: "A hotel is an operating business, an asset and a local market bet.",
+        captionText:
+          "We connect the operating story, real estate case, counterparty and transaction path before a serious decision is made.",
+      },
+    },
+    trustStrip: [
+      {
+        kicker: "Acquisition",
+        title: "Buy-side clarity",
+        copy: "Target definition, sourcing, screening, underwriting and bid support for qualified buyers.",
+      },
+      {
+        kicker: "Disposition",
+        title: "Controlled exits",
+        copy: "Sale preparation, valuation framing and confidential access to credible counterparties.",
+      },
+      {
+        kicker: "Execution",
+        title: "On-ground follow-through",
+        copy: "Local context, site coordination, diligence tracking and issue escalation across the mandate.",
+      },
+    ],
+    sections: {
+      showcase: {
+        eyebrow: "Hospitality Coverage",
+        title: "One specialist desk for the decisions that shape hotel value.",
+        description:
+          "From the first investment thesis to a sale, repositioning or operator transition, the work remains connected to the asset and its operating reality.",
+        items: [
+          {
+            title: "Hotel acquisitions",
+            subtitle: "Mandate-led sourcing, screening, underwriting and transaction support for operating hotels, resorts and hospitality assets.",
+            category: "Buy-side",
+            badge: "Explore",
+            image: hotelImages.exterior,
+            href: "/hotel-advisory/hotel-acquisitions",
+          },
+          {
+            title: "Hotel sales",
+            subtitle: "Discreet sale preparation, buyer qualification, valuation framing and controlled process support for owners and promoters.",
+            category: "Sell-side",
+            badge: "Explore",
+            image: hotelImages.lobby,
+            href: "/hotel-advisory/hotel-sales",
+          },
+          {
+            title: "Development",
+            subtitle: "Greenfield and brownfield feasibility, concept, operator strategy, capex and execution sequencing.",
+            category: "Greenfield / Brownfield",
+            badge: "Explore",
+            image: hotelImages.exterior,
+            href: "/hotel-advisory/hotel-development",
+          },
+          {
+            title: "M&A and valuation",
+            subtitle: "Commercial framing for strategic transactions, platform combinations, portfolio decisions and hotel value.",
+            category: "Strategic advisory",
+            badge: "Explore",
+            image: hotelImages.lobby,
+            href: "/hotel-advisory/hotel-ma",
+          },
+        ],
+      },
+      advisoryAreas: {
+        eyebrow: "Who We Advise",
+        title: "Advice for the party buying, the party building and the party preparing to sell.",
+        description:
+          "The mandate is defined by the decision, not by a single key-count threshold.",
+        items: [
+          {
+            kicker: "Owners",
+            title: "Prepare the asset before the buyer arrives.",
+            copy: "Clarify the sale objective, operating story, information package and buyer universe before confidential outreach begins.",
+            href: "/hotel-advisory/hotel-sales",
+          },
+          {
+            kicker: "Investors",
+            title: "Acquire with a clearer view of the hotel business.",
+            copy: "Connect the operating case, real-estate value, diligence questions and transaction path before capital is committed.",
+            href: "/hotel-advisory/hotel-acquisitions",
+          },
+          {
+            kicker: "Developers",
+            title: "Test the project before the project tests you.",
+            copy: "Review land, demand, approvals, cost, operator strategy, capital need and stabilisation scenarios together.",
+            href: "/hotel-advisory/hotel-development",
+          },
+          {
+            kicker: "Operators & partners",
+            title: "Make the transition workable on the ground.",
+            copy: "Coordinate local facts, stakeholders, consultants, documents and execution dependencies around the transaction.",
+            href: "/hotel-advisory/hotel-advisory",
+          },
+        ],
+      },
+      whyHacoco: {
+        eyebrow: "The Hotel Lens",
+        title: "A hotel decision is never only a property decision.",
+        paragraphs: [
+          "The value of a hotel sits across the building, the operating business, the brand or operator relationship, the market and the credibility of the plan. We keep those questions connected instead of treating them as separate workstreams.",
+          "Hacoco Advisory helps clients define the mandate, organise the review, qualify counterparties and progress the right specialist work. Legal, tax, technical, valuation and hospitality specialists remain independent where their sign-off is required.",
+        ],
+        aside:
+          "Our role is to make the decision clearer, the process more prepared and the next conversation more relevant.",
+      },
+      process: {
+        eyebrow: "Hotel Mandate Process",
+        title: "From hotel brief to a decision that can withstand questions.",
+        steps: [
+          {
+            title: "Define",
+            copy: "Clarify whether the mandate is acquisition, sale, development, M&A, valuation or execution support.",
+          },
+          {
+            title: "Screen",
+            copy: "Test the hotel, business plan, real-estate case, counterparty and information quality before time is spent.",
+          },
+          {
+            title: "Progress",
+            copy: "Coordinate diligence, specialists, counterparties and decisions through the next credible transaction step.",
+          },
+        ],
+      },
+      faq: {
+        eyebrow: "Hotel Advisory FAQ",
+        title: "The questions hotel owners and investors ask first.",
+        items: [
+          {
+            question: "Does Hacoco advise both hotel buyers and hotel sellers?",
+            answer:
+              "Yes. Hacoco supports selected buy-side, sell-side and strategic hotel mandates where the counterparty, information and transaction case are credible.",
+          },
+          {
+            question: "Do you work on greenfield and brownfield hotels?",
+            answer:
+              "Yes. Greenfield development, brownfield acquisition, incomplete projects, conversion and repositioning can be reviewed as distinct cases with different diligence questions.",
+          },
+          {
+            question: "Can Hacoco provide a formal statutory valuation?",
+            answer:
+              "Hacoco supports commercial valuation framing, feasibility and transaction benchmarking. Formal lender, statutory or regulatory valuations should be completed by appropriately qualified independent professionals.",
+          },
+          {
+            question: "What does on-ground hotel advisory include?",
+            answer:
+              "Depending on the mandate, it can include site review coordination, local market context, stakeholder follow-up, consultant coordination, diligence tracking and execution issue escalation.",
+          },
+        ],
+      },
+    },
+    ctaBand: {
+      eyebrow: "Start With The Mandate",
+      title: "Bring the hotel decision that needs sharper context.",
+      description:
+        "Tell us whether you are buying, selling, developing, valuing or operating a hotel. We will assess fit before proposing a next step.",
+      buttonLabel: "Discuss a Hotel Mandate",
+    },
+    formSection: {
+      eyebrow: "Hotel Mandate Desk",
+      title: "Start with the hotel, the decision and the timing.",
+      description:
+        "A concise brief helps us understand the asset, your role and where the advisory work should begin.",
+    },
+    form: {
+      eyebrow: "Hotel Mandate",
+      title: "Share your hotel brief",
+      description:
+        "For owners, investors, developers, operators and authorised advisers seeking hotel acquisition, sale or advisory support.",
+      submitLabel: "Send Hotel Brief",
+      leadTag: "ADV-LEAD",
+      fields: [
+        { name: "name", label: "Name", type: "text", required: true, placeholder: "Your full name" },
+        { name: "email", label: "Email", type: "email", required: true, placeholder: "name@example.com" },
+        { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "+91 / +1 / +44" },
+        { name: "company", label: "Company", type: "text", required: true, placeholder: "Company or ownership entity" },
+        {
+          name: "mandateType",
+          label: "What do you need help with?",
+          type: "select",
+          required: true,
+          options: ["Acquisition", "Sale or disposition", "Greenfield development", "Brownfield acquisition or repositioning", "M&A", "Valuation or feasibility", "On-ground advisory", "Other"],
+        },
+        {
+          name: "role",
+          label: "Your role",
+          type: "select",
+          required: true,
+          options: ["Owner", "Investor or family office", "Developer", "Operator or hotel company", "Advisor or mandate holder", "Other"],
+        },
+        { name: "location", label: "Hotel location", type: "text", required: true, placeholder: "City, state or market", fullWidth: true },
+        { name: "asset", label: "Asset or project", type: "text", placeholder: "Hotel name, key count, stage or brief", fullWidth: true },
+        { name: "notes", label: "Tell us about the mandate", type: "textarea", placeholder: "Timing, transaction objective, operating context and the decision you need to make.", fullWidth: true },
+      ],
+    },
+    success: {
+      eyebrow: "Hotel Brief Received",
+      title: "Your mandate is with the advisory desk.",
+      message:
+        "A member of Hacoco Advisory will review the hotel, your role and the decision required before responding with an appropriate next step.",
+    },
+    footer: {
+      copy: "Hotel advisory for acquisitions, dispositions, development, M&A, valuation and on-ground execution across selected Indian markets.",
+      email: "shiv@hacocoadvisory.com",
+      contactLabel: "Hotel advisory desk",
+    },
+  },
+  "hacocoadvisory.com-commodities-archive": {
+    slug: "advisory",
     vertical: "commodities",
     primaryDomain: "hacocoadvisory.com",
     hostAliases: [
@@ -1193,6 +1463,9 @@ export const siteConfigs: Record<string, SiteConfig> = {
 };
 
 export const defaultDomain = "investwithhacoco.com";
+
+export const commodityArchiveConfig =
+  siteConfigs["hacocoadvisory.com-commodities-archive"];
 
 export function getSiteConfigByDomain(domain: string) {
   const direct = siteConfigs[domain];

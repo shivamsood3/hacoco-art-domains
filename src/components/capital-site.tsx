@@ -29,10 +29,10 @@ export function CapitalSite({ site }: { site: SiteConfig }) {
         <CapitalHeader activePath="/" site={site} />
         <CapitalHero site={site} />
         <TwoSidedProposition />
+        <HospitalitySection />
         <FamilyOfficeMandates />
         <StrategyGrid />
         <MarketContextSection />
-        <HospitalitySection />
         <UnderwritingApproach />
         <PrivateDeskSection />
         <CapitalProcess />
@@ -56,7 +56,7 @@ export function CapitalHeader({
     <header className="capital-header">
       <Link href="/" className="capital-wordmark" aria-label="Hacoco Capital home">
         <span>Hacoco Capital</span>
-        <small>Real Estate &amp; Hotel Transactions</small>
+        <small>Hotel Advisory &amp; Capital Transactions</small>
       </Link>
 
       <nav className="capital-nav" aria-label="Primary navigation">
@@ -100,9 +100,9 @@ export function CapitalFooter({ site }: { site: SiteConfig }) {
     <footer className="capital-footer">
       <div className="capital-footer__brand">
         <p className="capital-eyebrow">Hacoco Capital</p>
-        <h2>Private real estate and hotel capital advisory.</h2>
+        <h2>Hotel advisory and private capital transactions.</h2>
         <p>
-          A discreet desk for capital seeking real estate opportunity and real estate opportunity seeking qualified capital.
+          A discreet desk for hotel owners, investors, developers and qualified counterparties navigating acquisition, development, M&amp;A and exit decisions.
         </p>
         <p className="capital-footer__notice">
           Hacoco Capital does not manage funds, lend, or act as a regulated investment adviser.
@@ -115,6 +115,7 @@ export function CapitalFooter({ site }: { site: SiteConfig }) {
         <Link href="/capital">Deploy Capital</Link>
         <Link href="/family-offices">Family Offices</Link>
         <Link href="/hospitality">Hotel & Hospitality</Link>
+        <Link href="https://hacocoadvisory.com/hotel-advisory">Hacoco Advisory</Link>
         <Link href="/private-desk">Private Desk</Link>
         <Link href="/about">About</Link>
       </div>
@@ -145,18 +146,18 @@ function FamilyOfficeMandates() {
     <section className="capital-section capital-family-office">
       <div className="capital-section__head capital-section__head--wide">
         <div className="capital-section__head-copy">
-          <p className="capital-eyebrow">Family Office Mandates</p>
-          <h2>Real estate exposure should begin with allocation intent.</h2>
+          <p className="capital-eyebrow">Hotel Investor Mandates</p>
+          <h2>Hotel exposure should begin with an operating and allocation thesis.</h2>
         </div>
         <Link href="/family-offices">Family office framework</Link>
       </div>
 
       <div className="capital-family-office__intro">
         <p>
-          Hacoco Capital works with family offices, founders, principals and appointed advisers where real estate is being evaluated as income, strategic ownership, development exposure, land optionality or a solution to a specific transaction problem.
+          Hacoco Capital works with family offices, founders, principals and appointed advisers where hotels are being evaluated as operating businesses, strategic ownership, development exposure, repositioning opportunities or a solution to a specific transaction problem.
         </p>
         <p>
-          The desk does not manage capital. It helps define the mandate, originate relevant situations, organise underwriting questions, control information flow and support transaction progression alongside the client&apos;s professional advisers.
+          The desk does not manage capital. It helps define the hotel mandate, originate relevant situations, organise underwriting questions, control information flow and support transaction progression alongside the client&apos;s professional advisers.
         </p>
       </div>
 
@@ -201,16 +202,16 @@ function CapitalHero({ site }: { site: SiteConfig }) {
   return (
     <section className="capital-hero capital-hero--dark">
       <div className="capital-hero__copy">
-        <h1>Private capital for real estate and hotels that warrant discretion.</h1>
+        <h1>Hotel advisory and private capital for decisions that warrant discretion.</h1>
         <p>
-          Hacoco Capital works on larger real estate and hotel mandates where operating context, counterparty quality, underwriting discipline and process control matter before capital moves.
+          Hacoco Capital works with hotel owners, investors, developers and operators where operating context, counterparty quality, underwriting discipline and process control matter before a transaction moves.
         </p>
         <div className="capital-hero__actions">
-          <Link className="capital-button capital-button--brass" href="/capital">
-            Deploy Capital
+          <Link className="capital-button capital-button--brass" href="/hospitality">
+            Hotel Advisory
           </Link>
           <Link className="capital-button capital-button--ghost" href="/transactions">
-            Discuss A Transaction
+            Discuss A Mandate
           </Link>
         </div>
         <div className="capital-hero__notice">
@@ -234,11 +235,11 @@ function CapitalHero({ site }: { site: SiteConfig }) {
         </div>
       </div>
 
-      <div className="capital-hero__bar" aria-label="Capital desk focus">
+      <div className="capital-hero__bar" aria-label="Hotel desk focus">
         {[
-          ["Larger mandates", "Private or complex real estate transactions"],
-          ["Two-sided desk", "Capital mandates and transaction mandates"],
-          ["Hospitality lens", "Operating, asset and transaction context"],
+          ["Acquisition mandates", "Operating hotels, resorts and projects"],
+          ["Development & M&A", "Greenfield, brownfield and strategic transactions"],
+          ["On-ground advisory", "Asset, operator and execution context"],
         ].map(([value, label]) => (
           <article key={value}>
             <strong>{value}</strong>
@@ -254,25 +255,25 @@ function TwoSidedProposition() {
   return (
     <section className="capital-section capital-split capital-split--desk">
       <div>
-        <p className="capital-eyebrow">Two-Sided Desk</p>
-        <h2>Built for capital mandates and transaction mandates.</h2>
+        <p className="capital-eyebrow">Two-Sided Hotel Desk</p>
+        <h2>Built for the party buying, and the party preparing to sell.</h2>
       </div>
       <div className="capital-two-paths">
         <article>
           <span>01</span>
-          <h3>Capital mandates</h3>
+          <h3>Buy-side hotel mandates</h3>
           <p>
-            For principals, family offices, founders, UHNI buyers and NRI capital that need disciplined origination rather than a broad feed of available properties.
+            For investors, family offices, hotel companies and strategic buyers who need a clearer acquisition thesis, qualified opportunities and commercial underwriting.
           </p>
-          <Link className="capital-card-link" href="/capital">Submit capital mandate</Link>
+          <Link className="capital-card-link" href="/hospitality/hotel-acquisitions">Explore hotel acquisitions</Link>
         </article>
         <article>
           <span>02</span>
-          <h3>Transaction mandates</h3>
+          <h3>Sell-side &amp; strategic mandates</h3>
           <p>
-            For owners, developers, corporates and authorised advisers who need transaction preparation, qualified capital or private buyer introductions.
+            For hotel owners, promoters, developers and authorised advisers who need sale preparation, qualified buyers, M&amp;A support or a capital partner.
           </p>
-          <Link className="capital-card-link" href="/transactions">Share transaction brief</Link>
+          <Link className="capital-card-link" href="/hospitality/hotel-sales">Prepare a hotel sale</Link>
         </article>
       </div>
     </section>
@@ -387,7 +388,7 @@ function PrivateDeskSection() {
     <section className="capital-section capital-private-desk" id="private-desk">
       <div>
         <p className="capital-eyebrow">The Private Desk</p>
-        <h2>A controlled desk for private real estate conversations.</h2>
+        <h2>A controlled desk for private hotel and real estate conversations.</h2>
         <p>
           Confidential mandates are not displayed as public inventory. Details are shared only where Hacoco has an active mandate, permission to disclose and a suitably relevant counterparty.
         </p>
@@ -419,9 +420,9 @@ function UnderwritingApproach() {
     <section className="capital-section capital-underwriting">
       <div>
         <p className="capital-eyebrow">Underwriting</p>
-        <h2>We start with the numbers.</h2>
+        <h2>We start with the hotel economics.</h2>
         <p>
-          Risk is not avoided by language. It is reduced by process. Hacoco Capital provides real estate transaction advisory, origination and introduction support. It does not operate as a fund manager, lender or regulated investment adviser.
+          Risk is not avoided by language. It is reduced by process. Hacoco Capital connects operating performance, real-estate value, operator terms, capex, counterparty quality and transaction fit before a decision is made. It does not operate as a fund manager, lender or regulated investment adviser.
         </p>
       </div>
       <div className="capital-underwriting__stack">
@@ -499,9 +500,9 @@ function LeadershipSection() {
     <section className="capital-section capital-leadership">
       <div className="capital-leadership__copy">
         <p className="capital-eyebrow">Judgement</p>
-        <h2>Private transactions are built on judgement and trust.</h2>
+        <h2>Hotel transactions are built on judgement and trust.</h2>
         <p>
-          The desk is led through direct client relationships, mandate discipline and senior involvement in the conversations that matter.
+          The desk is led through direct client relationships, mandate discipline and senior involvement in the conversations that matter to owners, investors and operators.
         </p>
       </div>
       <div className="capital-leadership__founder">
@@ -543,11 +544,11 @@ function FinalCta() {
     <section className="capital-final-cta">
       <div>
         <p className="capital-eyebrow">Start With The Right Path</p>
-        <h2>Deploy capital, or bring a transaction to the desk.</h2>
+        <h2>Buy a hotel, sell a hotel or build the next one with better context.</h2>
       </div>
       <div>
-        <Link className="capital-button" href="/capital">
-          Deploy Capital
+        <Link className="capital-button" href="/hospitality">
+          Explore Hotel Advisory
         </Link>
         <Link className="capital-button capital-button--ghost" href="/transactions">
           Discuss A Transaction

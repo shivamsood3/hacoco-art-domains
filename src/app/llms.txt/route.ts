@@ -183,5 +183,29 @@ function buildRealEstateContent(
     );
   }
 
+  if (site.slug === "advisory") {
+    lines.push(
+      "",
+      "## What Hacoco Advisory does",
+      "",
+      "Hacoco Advisory is a director-led hotel advisory practice for owners, investors, developers and operators. It supports hotel acquisitions, sales and dispositions, greenfield and brownfield development, M&A, valuation framing, feasibility and on-ground execution.",
+      "",
+      "## Hotel coverage",
+      "",
+      "Coverage may include operating hotels, resorts, boutique assets, serviced apartments, incomplete projects, conversions, repositioning and hospitality-led mixed-use opportunities where the counterparty and information are credible.",
+      "",
+      "Hacoco helps define the mandate, organise the commercial review, qualify counterparties and coordinate the next transaction step. Independent legal, tax, technical, statutory valuation and hospitality-operating specialists remain responsible for their professional opinions where required.",
+      "",
+      "## Official hotel advisory pages",
+      "",
+      `- Hotel Advisory: ${baseUrl}/hotel-advisory`,
+      ...hospitalityServices.map(
+        (service) => `- Hotel service: ${service.title}: ${baseUrl}/hotel-advisory/${service.slug}`,
+      ),
+      `- Leadership Team: ${baseUrl}/team`,
+      `- Contact: mailto:${site.footer.email}`,
+    );
+  }
+
   return [...lines, ""].join("\n");
 }

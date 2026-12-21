@@ -17,6 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       site.slug === "investor"
         ? "Speak to Hacoco about a private real estate acquisition, property investment or land requirement across Delhi, NCR, Dubai and selected markets."
+        : site.slug === "advisory" && site.vertical === "real-estate"
+        ? "Discuss a hotel acquisition, sale, development, M&A, valuation or on-ground advisory mandate with Hacoco Advisory."
         : `Contact ${site.brand.name}.`,
     alternates: {
       canonical: `https://${site.primaryDomain}/contact`,
@@ -113,6 +115,35 @@ export default async function ContactPage() {
             <LeadForm className="investor-form investor-contact__form" compact site={site} />
           </section>
 
+          <SiteFooter site={site} />
+        </div>
+      </main>
+    );
+  }
+
+  if (site.slug === "advisory" && site.vertical === "real-estate") {
+    return (
+      <main className="page-shell min-h-screen">
+        <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-8">
+          <SiteHeader site={site} activePath="/contact" />
+          <section className="grid gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <div>
+              <p className="eyebrow">Hotel Mandate Desk</p>
+              <h1 className="font-display copy-balance mt-5 max-w-4xl text-[3.6rem] leading-[0.88] text-[var(--textStrong)] md:text-[6rem]">Tell us what the hotel decision is.</h1>
+              <p className="lede mt-6 max-w-2xl">Share whether you are buying, selling, developing, valuing or operating a hotel, along with the market and timing. A clear mandate helps us respond with a sharper next step.</p>
+              <div className="mt-8 grid gap-3">
+                <div className="surface-card p-5">
+                  <p className="eyebrow">Email</p>
+                  <Link className="mt-3 block text-lg font-semibold text-[var(--textStrong)]" href={`mailto:${site.footer.email}`}>{site.footer.email}</Link>
+                </div>
+                <div className="surface-card-soft p-5">
+                  <p className="eyebrow">Useful Brief</p>
+                  <p className="mt-3 text-sm leading-7 text-[var(--textMuted)]">Include the hotel location, key count or project stage, your role, transaction objective, timing and the decision you need to make.</p>
+                </div>
+              </div>
+            </div>
+            <LeadForm site={site} />
+          </section>
           <SiteFooter site={site} />
         </div>
       </main>

@@ -29,6 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
         ? "About Hacoco Capital, the private real estate transaction and capital advisory arm of Hacoco."
         : site.slug === "investor"
         ? "About Hacoco, a private real estate investment and acquisition desk sourcing residential, land and investment opportunities."
+        : site.vertical === "real-estate"
+        ? "About Hacoco Advisory, a director-led hotel advisory practice for acquisitions, development, M&A, valuation and on-ground execution."
         : "About Hacoco Advisory, a director-led commodity sourcing and trade facilitation desk focused on disciplined mandates, verified counterparties and workable transaction structures.",
     alternates: {
       canonical: `https://${site.primaryDomain}/about`,
@@ -270,7 +272,57 @@ export default async function AboutPage() {
     );
   }
 
-  if (site.slug === "advisory") {
+  if (site.slug === "advisory" && site.vertical === "real-estate") {
+    return (
+      <main className="page-shell overflow-x-hidden">
+        <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-8">
+          <SiteHeader activePath="/about" site={site} />
+          <section className="section-band section-band--elevated mt-8 grid gap-8 p-6 md:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:p-10">
+            <div>
+              <p className="eyebrow">About Hacoco Advisory</p>
+              <h1 className="font-display copy-balance mt-5 max-w-3xl text-[3.5rem] leading-[0.9] text-[var(--textStrong)] md:text-[5.2rem]">Hotels deserve advice that understands the asset and the operation.</h1>
+            </div>
+            <p className="self-end max-w-2xl text-base leading-8 text-[var(--textMuted)]">Hacoco Advisory is a director-led hotel advisory practice for owners, investors, developers and operators navigating acquisition, development, M&amp;A, valuation and on-ground execution.</p>
+          </section>
+
+          <section className="section-shell grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="eyebrow">Why The Desk Exists</p>
+              <h2 className="font-display mt-4 text-4xl leading-[0.95] text-[var(--textStrong)] md:text-5xl">A hotel is an operating business, an asset and a local market bet.</h2>
+            </div>
+            <div className="space-y-5 text-base leading-8 text-[var(--textMuted)]">
+              <p>Hotel decisions become difficult when those three parts are reviewed separately. A good-looking property can have a weak operating case. A strong market can be undermined by operator terms, capex or execution risk.</p>
+              <p>Hacoco helps clients define the mandate, organise the questions, qualify counterparties and progress the right specialist work. Legal, tax, technical, valuation and hospitality specialists remain independent where their sign-off is required.</p>
+            </div>
+          </section>
+
+          <section className="section-shell py-14">
+            <div className="grid gap-4 md:grid-cols-3">
+              {[["01", "Mandate clarity", "Define the decision, timing, role, geography and the conditions that must be true before the mandate progresses."], ["02", "Operating context", "Connect occupancy, ADR, RevPAR, margins, capex, operator terms, market demand and real-estate value."], ["03", "Controlled execution", "Keep the information flow, counterparties, specialists and next decisions organised around the transaction." ]].map(([number, title, copy]) => (
+                <article key={title} className="surface-card-soft p-6">
+                  <span className="text-sm text-[var(--accentGold)]">{number}</span>
+                  <h3 className="mt-4 text-xl font-semibold text-[var(--textStrong)]">{title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[var(--textMuted)]">{copy}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section-band section-band--tint flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-8">
+            <div>
+              <p className="eyebrow">Hotel Advisory</p>
+              <h2 className="font-display mt-4 max-w-2xl text-4xl leading-[0.95] text-[var(--textStrong)] md:text-5xl">A better first conversation starts with the right hotel questions.</h2>
+            </div>
+            <Link className="primary-button" href="/hotel-advisory">Explore Hotel Services</Link>
+          </section>
+
+          <SiteFooter site={site} />
+        </div>
+      </main>
+    );
+  }
+
+  if (site.slug === "advisory" && site.vertical === "commodities") {
     return (
       <main className="commodity-page commodity-about-page overflow-x-hidden">
         <div className="mx-auto max-w-[90rem] px-4 pb-6 sm:px-6 lg:px-8">

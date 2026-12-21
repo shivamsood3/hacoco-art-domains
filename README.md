@@ -4,7 +4,7 @@ Single Next.js codebase that renders three distinct landing pages by hostname.
 
 - `hacococapital.com`: private real estate capital access
 - `investwithhacoco.com`: South Delhi real estate buyer conversion and SEO blog
-- `hacocoadvisory.com`: commodity trading, sourcing, and trade facilitation
+- `hacocoadvisory.com`: hotel acquisition, development, M&A, valuation, and on-ground advisory
 
 ## File Structure
 
@@ -43,7 +43,7 @@ hacoco-art-domains/
 
 - `hacococapital.com` uses the Hacoco Capital real estate capital config.
 - `investwithhacoco.com` uses the South Delhi real estate conversion config.
-- `hacocoadvisory.com` uses the Hacoco Advisory commodities config.
+- `hacocoadvisory.com` uses the Hacoco Advisory hotel advisory config.
 
 All three domains should point to the same deployment. The app reads the hostname at runtime and renders the matching config from `src/lib/site-config.ts`.
 
@@ -54,6 +54,8 @@ All three domains should point to the same deployment. The app reads the hostnam
 - `/privacy` renders domain aware Privacy Policy.
 - `/blog` renders only on `investwithhacoco.com`.
 - `/blog/[slug]` renders South Delhi real estate articles only on `investwithhacoco.com`.
+- `/hotel-advisory` and `/hotel-advisory/[slug]` render the Hacoco Advisory hotel practice and dedicated service pages.
+- `/archive/commodities` preserves the previous commodity desk content as a no-index archive.
 
 ## Environment Variables
 
@@ -137,6 +139,6 @@ Because the code reads the hostname at runtime, one deployment serves all three 
 
 - The page system is config driven.
 - Two sites now focus on real estate.
-- One site focuses on commodity trading, sourcing, and trade facilitation.
+- The public Hacoco Advisory site focuses on hotel advisory; the former commodity desk is preserved as an archive route.
 - No fake testimonials are included.
 - Commodity imagery uses static, curated references rather than scraping.

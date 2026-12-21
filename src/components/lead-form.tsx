@@ -78,7 +78,11 @@ export function LeadForm({ site, className = "", compact = false }: LeadFormProp
       setStatus("error");
       setMessage(
         `We could not reach the ${
-          site.vertical === "commodities" ? "trade desk" : "property desk"
+          site.vertical === "commodities"
+            ? "trade desk"
+            : site.slug === "advisory"
+              ? "hotel advisory desk"
+              : "property desk"
         }. Please try again or email us directly.`,
       );
     }
@@ -155,7 +159,13 @@ export function LeadForm({ site, className = "", compact = false }: LeadFormProp
 
           <p className="md:col-span-2 text-xs leading-5 text-[var(--textSoft)]">
             By submitting, you agree to be contacted by the Hacoco team regarding
-            your stated {site.vertical === "commodities" ? "commodity trade" : "real estate"} interests.
+            your stated {
+              site.vertical === "commodities"
+                ? "commodity trade"
+                : site.slug === "advisory"
+                  ? "hotel advisory"
+                  : "real estate"
+            } interests.
           </p>
         </form>
       )}

@@ -56,6 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
     category:
       site.vertical === "commodities"
         ? "Commodity Trading and Sourcing"
+        : site.slug === "advisory"
+        ? "Hotel Advisory and Hospitality Transactions"
         : "Real Estate",
     robots: {
       index: true,
