@@ -118,6 +118,13 @@ const nextConfig: NextConfig = {
           has: advisoryHost,
           destination: "/advisory-site/:path",
         },
+        {
+          source: "/",
+          has: [
+            { type: "host", value: "hacoco-art-domains-git-invest-.+\\.vercel\\.app" },
+          ],
+          destination: "/invest-preview",
+        },
         { source: "/", has: capitalHost, destination: "/capital-site" },
         {
           source: `/:path((?!${sharedPaths}).*)`,
