@@ -1,0 +1,21 @@
+import Image from "next/image";
+import Link from "next/link";
+import {AdvisoryLift} from "./advisory-lift";
+import {LeadForm} from "./lead-form";
+import {hospitalityServices as services,type HospitalityService} from "@/lib/hospitality-content";
+import {hacocoTeam} from "@/lib/team-content";
+import type {SiteConfig} from "@/lib/site-config";
+import "./lift.css";
+const prompts=["Target market, budget, key count and intended hold period.","Market, key count, ownership structure and preferred sale timetable.","Site location, land status, approvals and intended opening date.","Transaction perimeter, ownership structure and decision timetable.","Reason for valuation, recent trading figures and planned capital works.","Location, project stage and the issue that needs a site visit."];
+export function AdvisoryEdition({site,page="home",service}:{site:SiteConfig;page?:string;service?:HospitalityService}){
+const index=services.findIndex(s=>s.slug===service?.slug);
+return <div className="lift-edition"><header><Link className="wordmark" href="/">Hacoco <b>Advisory</b></Link><nav aria-label="Primary"><Link href="/hotel-advisory">Practice</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link></nav></header>
+{page==="home"&&<AdvisoryLift outcomes={services.map(s=>s.outcomes[0].toLowerCase())}/>}
+<div className="sheet">{(page==="home"||page==="hub")&&<><h1>Hotel advisory in India</h1><p>Buying a hotel, preparing a sale or deciding whether to build? Choose your brief to see the records to review, the questions to ask and what our desk can help you decide.</p><ul>{services.map(s=><li key={s.slug}><Link href={"/hotel-advisory/"+s.slug}>{s.title}</Link></li>)}</ul></>}
+{service&&<><small>Floor 0{index+1} / Hotel practice</small><h1>{service.title}</h1><p>{service.summary}</p><Image className="photo" width={1400} height={650} sizes="(max-width:760px) 100vw, 1000px" src={index%2?"/images/hospitality/hotel-exterior.png":"/images/hospitality/hotel-lobby.png"} alt={index%2?"Hotel arrival court":"Hotel reception"}/><p>{service.idealFor}</p>{[{title:"What we examine",items:service.scope},{title:"Questions for diligence",items:service.diligence},{title:"What you take away",items:service.outcomes}].map(({title,items})=><article key={title}><h2>{title}</h2><ul>{items.map(t=><li key={t}>{t}</li>)}</ul></article>)}<h2>Before the first call</h2><p>{prompts[index]} Estimates are fine. Please keep guest records and ownership documents out of your first enquiry.</p><a href="#lead-form">Discuss this mandate</a><h2>Questions from the desk</h2>{service.faq.map(q=><details key={q.question}><summary>{q.question}</summary><p>{q.answer}</p></details>)}</>}
+{page==="about"&&<><h1>The people behind the hotel desk</h1><p>Our directors look at a hotel mandate from three angles: who is across the table, how the deal should be structured and which risks need a senior decision.</p>{hacocoTeam.map(p=><article key={p.name}><Image className="portrait" src={p.image.src} alt={p.image.alt} width={96} height={96}/><h2>{p.name}</h2><small>{p.role}</small><p>{p.hotelFocus}</p></article>)}</>}
+{page==="contact"&&<><h1>Speak to the hotel desk</h1><p>Tell us the market, approximate key count, your role and the decision ahead. For an early-stage project, a location and expected timeline are enough to start.</p><div className="contact-links"><a href="tel:+919818199776">+91 98181 99776</a>{["shiv","abhi"].map(x=><a key={x} href={"mailto:"+x+"@hacocoadvisory.com"}>{x}@hacocoadvisory.com</a>)}</div></>}
+{page==="home"&&site.sections.faq&&<><h2>Hotel mandate questions</h2>{site.sections.faq.items.map(q=><details key={q.question}><summary>{q.question}</summary><p>{q.answer}</p></details>)}</>}
+{(page==="home"||page==="hub")&&site.sections.process&&<section id="process"><h2>How a mandate progresses</h2>{site.sections.process.steps.map(step=><p key={step.title}><strong>{step.title}. </strong>{step.copy}</p>)}</section>}
+{page!=="about"&&<section id="lead-form"><LeadForm site={site}/></section>}</div><footer>Hacoco Advisory · India &nbsp; <Link href="/contact">Contact</Link> · <Link href="/team">Team</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></footer></div>
+}

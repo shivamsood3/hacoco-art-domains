@@ -1,3 +1,4 @@
+import { AdvisoryEdition } from "@/components/advisory-edition";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -27,6 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
+  const advisory = getSiteConfigFromHeaders(await headers());
+  if(advisory.slug==="advisory" && advisory.vertical==="real-estate") return <AdvisoryEdition site={advisory} page="contact"/>;
   const headerStore = await headers();
   const site = getSiteConfigFromHeaders(headerStore);
 

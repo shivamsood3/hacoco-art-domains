@@ -1,3 +1,4 @@
+import { AdvisoryEdition } from "./advisory-edition";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,6 +24,7 @@ export function HotelAdvisoryPage({
   site: SiteConfig;
   service?: HospitalityService;
 }) {
+  if(site.slug==='advisory' && site.vertical==='real-estate') return <AdvisoryEdition site={site} page={service?'service':'hub'} service={service}/>;
   return (
     <main className="page-shell overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-8">
