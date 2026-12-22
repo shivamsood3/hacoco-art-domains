@@ -1,13 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import {
   BriefSection,
   FaqSection,
-  FloorPanel,
   MandateList,
   RuledList,
+  ServiceArrival,
 } from "@/components/advisory/sections";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { advisoryServices } from "@/lib/advisory-content";
@@ -46,25 +45,8 @@ export default async function ServicePage({ params }: PageProps) {
   const otherServices = advisoryServices.filter(({ slug }) => slug !== service.slug);
 
   return (
-    <SiteShell hasForm path={`/hotel-advisory/${service.slug}`}>
-      <section className="hero">
-        <h1>{service.heading}</h1>
-        <p className="lead">{service.lead}</p>
-      </section>
-      <FloorPanel current={service.slug} />
-      <div className="arrival" key={service.slug}>
-        <Image
-          alt={service.image.alt}
-          className="wide-image"
-          priority
-          quality={65}
-          sizes="(max-width: 800px) 165vw, 100vw"
-          src={service.image.src}
-          style={{ objectPosition: service.image.position }}
-        />
-        <span aria-hidden="true" className="door" />
-        <span aria-hidden="true" className="door door--right" />
-      </div>
+    <SiteShell darkHeader hasForm path={`/hotel-advisory/${service.slug}`}>
+      <ServiceArrival service={service} />
 
       <section className="pair question">
         <h2>{service.question}</h2>

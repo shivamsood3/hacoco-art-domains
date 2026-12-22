@@ -43,10 +43,10 @@ export function LiftRide({ children, lobby, floors }: LiftRideProps) {
     function update() {
       frame = 0;
       const box = car!.getBoundingClientRect();
-      // Beside the text the floors line up with the top of the screen. On small
+      // Beside the text the floors line up with the top of the lift. On small
       // screens they line up with the bottom of the lift above them.
       const stacked = getComputedStyle(car!).getPropertyValue("--stacked").trim() === "1";
-      const line = stacked ? box.height : 0;
+      const line = parseFloat(getComputedStyle(car!).top) + (stacked ? box.height : 0);
 
       let position = 0;
       elements.forEach((element, index) => {
@@ -77,11 +77,14 @@ export function LiftRide({ children, lobby, floors }: LiftRideProps) {
     };
 
     update();
+    // Fetch the other floors once the first screen has settled.
+    const preload = setTimeout(() => setStarted(true), 2500);
     addEventListener("scroll", request, { passive: true });
     addEventListener("resize", request);
     addEventListener("wheel", stopExpress, { passive: true });
     addEventListener("touchstart", stopExpress, { passive: true });
     return () => {
+      clearTimeout(preload);
       cancelAnimationFrame(frame);
       removeEventListener("scroll", request);
       removeEventListener("resize", request);
@@ -135,8 +138,9 @@ export function LiftRide({ children, lobby, floors }: LiftRideProps) {
                 key={index}
                 loading={index === 0 ? undefined : "eager"}
                 priority={index === 0}
+                placeholder="blur"
                 quality={65}
-                sizes="(max-width: 800px) 100vw, 50vw"
+                sizes="(max-width: 800px) 100vw, 46vw"
                 src={view.src}
                 style={{ objectPosition: view.position }}
               />

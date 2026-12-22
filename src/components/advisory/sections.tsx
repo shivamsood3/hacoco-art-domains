@@ -1,70 +1,117 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { advisoryServices } from "@/lib/advisory-content";
+import { type AdvisoryService, advisoryServices } from "@/lib/advisory-content";
 import type { Mandate } from "@/lib/advisory-mandates";
 import type { FaqItem } from "@/lib/site-config";
 
-import verandah from "../../../public/images/advisory/contact-verandah.jpg";
+import twoChairs from "../../../public/images/advisory/contact-two-chairs.jpg";
 import { BriefForm } from "./brief-form";
 
+/** The six services as a bank of lifts, each door part open on its photograph. */
 export function ServiceGrid() {
   return (
-    <div className="service-grid">
-      {advisoryServices.map((service, index) => {
-        const isWide = index % 4 === 0 || index % 4 === 3;
-
-        return (
-          <Link href={`/hotel-advisory/${service.slug}`} key={service.slug}>
-            <Image
-              alt=""
-              sizes={`(max-width: 800px) 100vw, ${isWide ? 56 : 42}vw`}
-              src={service.image.src}
-              style={{ objectPosition: service.image.position }}
-            />
+    <ul className="lift-bank">
+      {advisoryServices.map((service, index) => (
+        <li key={service.slug}>
+          <Link href={`/hotel-advisory/${service.slug}`}>
+            <span aria-hidden="true" className="bank-number">
+              {index + 1}
+            </span>
+            <span className="doorway">
+              <Image
+                alt=""
+                placeholder="blur"
+                quality={65}
+                sizes="(max-width: 800px) 100vw, 33vw"
+                src={service.image.src}
+                style={{ objectPosition: service.image.position }}
+              />
+              <span className="door" />
+              <span className="door door--right" />
+            </span>
             <h2 className="h3">{service.name}</h2>
             <p className="soft">{service.question}</p>
           </Link>
-        );
-      })}
-    </div>
-  );
-}
-
-/** Shown as key tags on a hotel key rail. */
-export function MandateList({ items }: { items: Mandate[] }) {
-  return (
-    <ul className="keys">
-      {items.map((item) => (
-        <li key={`${item.title}-${item.place}`}>
-          <h3>{item.title}</h3>
-          {item.status ? <small>{item.status}</small> : null}
-          <p>{item.place}</p>
-          <p>{item.role}</p>
         </li>
       ))}
     </ul>
   );
 }
 
-/** The lift panel at the top of a service page, with one button per service. */
-export function FloorPanel({ current }: { current: string }) {
+/** Location leads, since names stay confidential. */
+export function MandateList({ items }: { items: Mandate[] }) {
   return (
-    <nav aria-label="Lift floors" className="floor-panel">
-      <Link aria-label="G, Lobby" href="/">
-        G
-      </Link>
-      {advisoryServices.map(({ slug, name }, index) => (
-        <Link
-          aria-current={slug === current ? "page" : undefined}
-          aria-label={`${index + 1}, ${name}`}
-          href={`/hotel-advisory/${slug}`}
-          key={slug}
-        >
-          {index + 1}
-        </Link>
+    <ul className="mandates">
+      {items.map((item) => (
+        <li key={`${item.title}-${item.place}`}>
+          <h3>
+            {item.place}
+            {item.state ? <span>{item.state}</span> : null}
+          </h3>
+          <p>{item.title}</p>
+          <p>
+            {item.role}
+            {item.status ? <span>{item.status}</span> : null}
+          </p>
+        </li>
       ))}
-    </nav>
+    </ul>
+  );
+}
+
+/** Top of a service page: the lift has arrived and its doors open. */
+export function ServiceArrival({ service }: { service: AdvisoryService }) {
+  const floor = advisoryServices.findIndex(({ slug }) => slug === service.slug) + 1;
+
+  return (
+    <section className="ride" key={service.slug}>
+      <div className="stop">
+        <span aria-hidden="true" className="stop-number">
+          {floor}
+        </span>
+        <h1>{service.heading}</h1>
+        <p className="lead">{service.lead}</p>
+        <a className="button" href="#brief">
+          Share a brief
+        </a>
+      </div>
+      <div className="lift lift--arrived">
+        <p aria-hidden="true" className="lift-sign">
+          <b>{floor}</b>
+          {service.name}
+        </p>
+        <div className="doorway">
+          <Image
+            alt={service.image.alt}
+            className="view view--here"
+            priority
+            placeholder="blur"
+            quality={65}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            src={service.image.src}
+            style={{ objectPosition: service.image.position }}
+          />
+          <span aria-hidden="true" className="door" />
+          <span aria-hidden="true" className="door door--right" />
+        </div>
+        <nav aria-label="Lift floors" className="lift-panel">
+          <Link aria-label="G, Lobby" href="/">
+            G
+          </Link>
+          {advisoryServices.map(({ slug, name }, index) => (
+            <Link
+              aria-current={slug === service.slug ? "page" : undefined}
+              aria-label={`${index + 1}, ${name}`}
+              href={`/hotel-advisory/${slug}`}
+              key={slug}
+            >
+              {index + 1}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </section>
   );
 }
 
@@ -112,9 +159,9 @@ export function BriefSection({
     return (
       <section className="brief" id="brief">
         <Image
-          alt="Two cane chairs on a hotel balcony overlooking hills"
-          sizes="(max-width: 800px) 115vw, 88vw"
-          src={verandah}
+          alt="Two green armchairs at a small table in a hotel lounge"
+          sizes="(max-width: 800px) 100vw, 46vw"
+          src={twoChairs}
         />
         <div>
           {briefIntro}

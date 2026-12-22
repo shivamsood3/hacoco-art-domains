@@ -1,14 +1,14 @@
 import type { StaticImageData } from "next/image";
 
-import acquisitionsImage from "../../public/images/advisory/acquisitions-key-pigeonholes.jpg";
+import acquisitionsImage from "../../public/images/advisory/acquisitions-lit-rooms.jpg";
 import developmentImage from "../../public/images/advisory/development-unfinished-hillside.jpg";
-import maImage from "../../public/images/advisory/ma-balcony-grid.jpg";
-import onGroundImage from "../../public/images/advisory/on-ground-site-visit.jpg";
-import salesImage from "../../public/images/advisory/sales-room-corridor.jpg";
+import maImage from "../../public/images/advisory/ma-hotel-sign.jpg";
+import onGroundImage from "../../public/images/advisory/on-ground-site-walk.jpg";
+import salesImage from "../../public/images/advisory/sales-hotel-papers.jpg";
 import abhiroopImage from "../../public/images/advisory/team/abhiroop-bhattacharjee.jpg";
 import narinderImage from "../../public/images/advisory/team/narinder-k-sood.jpg";
 import shivamImage from "../../public/images/advisory/team/shivam-sood.jpg";
-import valuationImage from "../../public/images/advisory/valuation-hotel-room.jpg";
+import valuationImage from "../../public/images/advisory/valuation-two-hotels.jpg";
 
 import { advisoryFaq, type AdvisoryServiceSlug, advisoryServiceSummaries } from "./advisory-facts";
 import type { FaqItem } from "./site-config";
@@ -44,8 +44,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       "Most purchases come with works. Every room closed for refurbishment earns nothing while wages and interest carry on. A sound offer price allows for that gap, so we look at the phasing before we look at the asking price.",
     image: {
       src: acquisitionsImage,
-      alt: "Room keys hanging in wooden pigeonholes at a hotel reception",
-      position: "center",
+      alt: "Hotel at night with some rooms lit and others dark",
+      position: "62% 50%",
     },
     whatWeDo: [
       "Set the brief: market, budget, size and hold period.",
@@ -78,8 +78,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       "Usually three years of accounts, the title position, the licences and any operator agreement. Gaps in those papers slow a sale and give buyers a reason to cut the price. We find the gaps before a buyer does.",
     image: {
       src: salesImage,
-      alt: "Sunlit hotel corridor with a row of room doors",
-      position: "60% 50%",
+      alt: "Hand going through a spread of printed papers on a dark table",
+      position: "38% 50%",
     },
     whatWeDo: [
       "Check whether the hotel is ready to sell.",
@@ -112,8 +112,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       "Because value follows profit, and rate is only the start. Occupancy, booking commissions, staffing, operator fees, pending works and the terms on the land can leave two hotels with the same rate and very different earnings.",
     image: {
       src: valuationImage,
-      alt: "Made-up hotel bed seen through an open door",
-      position: "50% 60%",
+      alt: "Two hotel buildings side by side, one stone and one with white arches",
+      position: "50% 50%",
     },
     whatWeDo: [
       "Review revenue, occupancy, rate and margin assumptions.",
@@ -180,8 +180,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       "It depends on what is being sold. In a share sale the company usually keeps its contracts, though many have change-of-control clauses. In an asset sale they often have to be transferred or signed again. That one point can change the price, so we settle it early, with your lawyers.",
     image: {
       src: maImage,
-      alt: "Rows of identical balconies on a tall building",
-      position: "center",
+      alt: "Hotel tower with the word HOTEL in large letters down its side",
+      position: "30% 62%",
     },
     whatWeDo: [
       "Define exactly what is in the deal.",
@@ -214,8 +214,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       "Reports age quickly. An approach road closes, a neighbour starts building, a promised repair does not happen. We visit, write down what we saw and chase what is still open.",
     image: {
       src: onGroundImage,
-      alt: "Building under construction with scaffolding, hills behind",
-      position: "50% 60%",
+      alt: "Man walking a property with printed plans in his hands",
+      position: "70% 62%",
     },
     whatWeDo: [
       "Plan site visits and record what we find.",

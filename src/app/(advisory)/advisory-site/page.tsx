@@ -9,13 +9,13 @@ import {
 import { LiftRide } from "@/components/advisory/lift-ride";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { SeoStructuredData } from "@/components/seo-structured-data";
-import { advisoryServices, directors, mandateSteps, photographNote } from "@/lib/advisory-content";
+import { advisoryServices, directors, mandateSteps } from "@/lib/advisory-content";
 import { advisoryContact, advisoryHomeFaq, advisoryLeads } from "@/lib/advisory-facts";
 import { mandates } from "@/lib/advisory-mandates";
 import { advisoryMetadata, advisorySite } from "@/lib/advisory-metadata";
 
-import hero from "../../../../public/images/advisory/hero-chettinad-courtyard.jpg";
-import floorPlan from "../../../../public/images/advisory/process-floor-plan.jpg";
+import hero from "../../../../public/images/advisory/lobby-green-marble.jpg";
+import workingSession from "../../../../public/images/advisory/process-working-session.jpg";
 
 export const metadata = advisoryMetadata({
   title: "Hotel Advisory in India",
@@ -35,7 +35,7 @@ export default function AdvisoryHomePage() {
           question,
           image: { src: image.src, position: image.position },
         }))}
-        lobby={{ src: hero, position: "50% 50%" }}
+        lobby={{ src: hero, position: "50% 60%" }}
       >
         <h1>Buying, selling or building a hotel in India?</h1>
         <p className="lead">{advisoryLeads.home}</p>
@@ -47,13 +47,10 @@ export default function AdvisoryHomePage() {
             Call {advisoryContact.phoneDisplay}
           </a>
         </div>
-        <p className="ride-caption">
-          Courtyard house in Kanadukathan, Tamil Nadu. {photographNote}
-        </p>
       </LiftRide>
 
-      <section className="key-board">
-        <div>
+      <section>
+        <div className="mandates-intro">
           <h2>Mandates</h2>
           <p className="soft">
             Some of the hotel and land mandates we have worked on. Names stay confidential.
@@ -86,9 +83,9 @@ export default function AdvisoryHomePage() {
 
       <section className="process">
         <Image
-          alt="Hotel floor plan with drafting pencils and tape"
-          sizes="(max-width: 800px) 115vw, 75vw"
-          src={floorPlan}
+          alt="Two people working through printed papers at a table"
+          sizes="(max-width: 800px) 115vw, 80vw"
+          src={workingSession}
         />
         <div>
           <h2>How a mandate runs</h2>

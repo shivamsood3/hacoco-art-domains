@@ -2,20 +2,20 @@
 
 Files are in `public/images/advisory/`.
 
-All photographs below were downloaded from Unsplash on 22 December 2026. Each photo's own page said "Free to use under the Unsplash License". That licence covers commercial use and does not require credit. It does not promise property or model releases.
+All photographs below were downloaded from Unsplash on 22 December 2026. Unsplash listed each one as a free photo (not Unsplash+), so the Unsplash License applies. That licence covers commercial use and does not require credit. It does not promise property or model releases.
 
 | File | Photographer | What it shows | Source |
 | --- | --- | --- | --- |
-| hero-chettinad-courtyard.jpg, og-default.jpg (crop) | rhoda alex | Traditional house, Kanadukathan, Tamil Nadu | https://unsplash.com/photos/w5S8FYH-ugg |
-| acquisitions-key-pigeonholes.jpg | Fernando Santander | Room keys in reception pigeonholes, Valladolid, Spain | https://unsplash.com/photos/rNN8leuLnU4 |
-| sales-room-corridor.jpg | Niranjan Udas | Hotel corridor, location not given | https://unsplash.com/photos/fPsbnLFebZc |
 | development-unfinished-hillside.jpg | Rakesh Mondal | Unfinished building on a hillside | https://unsplash.com/photos/I6nNRfhfwr4 |
-| ma-balcony-grid.jpg | engin akyurt | Balcony facade, location not given | https://unsplash.com/photos/0eBQRonrnaM |
-| valuation-hotel-room.jpg | Dave Photoz | Hotel room, location not given | https://unsplash.com/photos/6MYm-cUJRB0 |
-| on-ground-site-visit.jpg | Dr Purna Sreeramaneni | Building under construction, India | https://unsplash.com/photos/3KPBt0P-EXk |
-| process-floor-plan.jpg | Lucas Kepner | Floor plan and drafting tools | https://unsplash.com/photos/Yn8D5B8C-eY |
-| contact-verandah.jpg | Soumendra Kumar Sahoo | Hotel balcony | https://unsplash.com/photos/C-m7ARhFmE0 |
+| lobby-green-marble.jpg | Angelina Kusznirewicz | Hotel lobby (also cropped for og-default.jpg) | https://unsplash.com/photos/a-living-room-with-a-checkered-floor-and-large-windows-0a_3cC6J09o |
+| acquisitions-lit-rooms.jpg | Md Samir Sayek | Hotel at night with some rooms lit | https://unsplash.com/photos/a-building-at-night-with-many-illuminated-windows-qIigmdTURyE |
+| sales-hotel-papers.jpg | Dimitri Karastelev | Papers on a table | https://unsplash.com/photos/a-woman-sitting-at-a-table-with-lots-of-papers-ZH4FUYiaczY |
+| valuation-two-hotels.jpg | Guy Tsror | Two buildings side by side | https://unsplash.com/photos/white-and-green-concrete-building-5DatQKnmnLA |
+| ma-hotel-sign.jpg | Joshua Michaels | Tower with HOTEL sign | https://unsplash.com/photos/brown-and-white-concrete-building-5SteU6iJIIE |
+| on-ground-site-walk.jpg | GN Group | Man walking a property with plans | https://unsplash.com/photos/man-in-blue-jacket-holding-blueprints-near-modern-building-eLmmiLBMkv0 |
+| process-working-session.jpg | Olena Kholina | Two people reviewing papers | https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw |
+| contact-two-chairs.jpg | Priscilla Du Preez 🇨🇦 | Two green chairs and a table | https://unsplash.com/photos/black-metal-table-with-white-ceramic-mug-and-saucer-on-top-5Mlhdi6Ubbc |
 
 `public/images/advisory/team/` holds the three director portraits from hacocoadvisory.com, cleaned, sharpened, toned and enlarged to 900 x 900 px with standard image processing. No AI retouching.
 
-Fonts: Montserrat and Instrument Sans, both under the SIL Open Font License. Licence files are in `src/app/fonts/`.
+Font: Montserrat, under the SIL Open Font License. The licence is in `src/app/fonts/`.

@@ -910,8 +910,8 @@ export const siteConfigs: Record<string, SiteConfig> = {
       ctas: [{ label: "Share a brief", href: "#brief", variant: "primary" }],
       metrics: [],
       image: {
-        src: "/images/advisory/hero-chettinad-courtyard.jpg",
-        alt: "Tiled roofs and an arched gallery around the courtyard of a Chettinad house",
+        src: "/images/advisory/lobby-green-marble.jpg",
+        alt: "Hotel lobby with a marble floor, tall plants and a chandelier",
         eyebrow: "",
         captionTitle: "",
         captionText: "",

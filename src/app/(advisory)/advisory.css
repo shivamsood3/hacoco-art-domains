@@ -8,6 +8,7 @@
   --steel: #b4b8a8;
   --pale: #dfe2d3;
   --error: #a3261b;
+  --header: 76px;
   --gutter: clamp(20px, 5vw, 72px);
   --section: clamp(64px, 9vw, 128px);
 }
@@ -26,14 +27,14 @@ html {
 body {
   background: #fff;
   color: var(--ink);
-  font: 400 17px/1.6 var(--font-body), Arial, sans-serif;
+  font: 400 16px/1.65 var(--font), Arial, sans-serif;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-heading), Arial, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font), Arial, sans-serif;
+  letter-spacing: -0.03em;
   line-height: 1.12;
   overflow-wrap: break-word;
   text-wrap: balance;
@@ -41,13 +42,13 @@ h3 {
 
 h1 {
   font-size: clamp(36px, 5vw, 68px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
 }
 
 h2 {
   font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h3,
@@ -95,7 +96,7 @@ section {
 }
 
 .lead {
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .soft {
@@ -120,7 +121,7 @@ section {
   color: #fff;
   cursor: pointer;
   display: inline-flex;
-  font: 600 16px/1.2 var(--font-body), Arial, sans-serif;
+  font: 600 16px/1.2 var(--font), Arial, sans-serif;
   justify-content: center;
   min-height: 52px;
   padding: 0 26px;
@@ -144,7 +145,7 @@ section {
   padding: 10px 14px;
   position: absolute;
   top: -80px;
-  z-index: 1;
+  z-index: 10;
 }
 
 .skip-link:focus {
@@ -155,7 +156,7 @@ section {
 .logo {
   align-items: center;
   display: inline-flex;
-  font: 400 21px/1.2 var(--font-heading), Arial, sans-serif;
+  font: 400 21px/1.2 var(--font), Arial, sans-serif;
   gap: 12px;
   min-height: 44px;
   text-decoration: none;
@@ -208,6 +209,14 @@ section {
 .site-header--dark {
   background: var(--green);
   color: #fff;
+  height: var(--header);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+:where(.site-header--dark ~ main [id]) {
+  scroll-margin-top: var(--header);
 }
 
 .site-header--dark a:hover {
@@ -231,8 +240,7 @@ section {
 }
 
 .site-header--dark :focus-visible,
-.ride :focus-visible,
-.floor-panel :focus-visible {
+.ride :focus-visible {
   outline-color: #fff;
 }
 
@@ -274,20 +282,16 @@ section {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   isolation: isolate;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 48px 0;
+  min-height: calc(100vh - var(--header));
+  min-height: calc(100svh - var(--header));
+  padding: 32px 0;
   position: relative;
 }
 
-.stop--lobby {
-  min-height: calc(100vh - 76px);
-  min-height: calc(100svh - 76px);
-}
-
+.stop h1,
 .stop h2 {
   font-size: clamp(34px, 4.2vw, 60px);
   line-height: 1.08;
@@ -304,7 +308,7 @@ section {
 /* Floor numbers painted on the shaft wall */
 .stop-number {
   color: #34431a;
-  font: 700 min(88vh, 46vw) / 0.8 var(--font-heading), Arial, sans-serif;
+  font: 700 min(88vh, 46vw) / 0.8 var(--font), Arial, sans-serif;
   left: -0.06em;
   letter-spacing: -0.04em;
   position: absolute;
@@ -314,25 +318,20 @@ section {
   z-index: -1;
 }
 
-.ride-caption {
-  color: var(--pale);
-  font-size: 14px;
-  margin-top: 12px;
-}
-
+/* The whole doorway stays in view under the header, with floor beneath it */
 .lift {
   --open: 1;
   --stacked: 0;
   --travel: 0;
   display: grid;
-  gap: 14px 24px;
+  gap: 16px 28px;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto minmax(0, 1fr);
-  height: 100vh;
-  height: 100svh;
-  padding: 28px 0 0;
+  height: calc(100vh - var(--header));
+  height: calc(100svh - var(--header));
+  padding: 12px 0 36px;
   position: sticky;
-  top: 0;
+  top: var(--header);
 }
 
 .lift-sign {
@@ -345,21 +344,34 @@ section {
 }
 
 .lift-sign b {
-  font: 700 32px/1 var(--font-heading), Arial, sans-serif;
+  font: 700 32px/1 var(--font), Arial, sans-serif;
   min-width: 1em;
   text-align: right;
 }
 
 .doorway {
-  --mark: clamp(96px, 13vw, 190px);
+  --mark: clamp(88px, 11vw, 168px);
   background: #0c1101;
-  border: solid #8e9283;
-  border-width: 12px 12px 0;
-  grid-column: 1;
-  grid-row: 2;
-  box-shadow: 0 0 0 1px #0c1101, inset 0 0 0 1px #0c1101;
+  border: 10px solid #8e9283;
+  border-bottom-width: 5px;
+  box-shadow: 0 1px 0 #d9dccf, 0 24px 32px -20px #000000b3;
+  display: block;
   overflow: hidden;
   position: relative;
+}
+
+.lift .doorway {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Shade just inside the frame, so the photograph sits back from the wall */
+.doorway::after {
+  box-shadow: inset 0 0 0 1px #0c1101, inset 0 14px 28px -14px #000000a6;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
 }
 
 .view {
@@ -375,12 +387,12 @@ section {
 }
 
 .doorway .door {
-  transform: translateX(calc(var(--open) * -101%));
-  transition: transform 180ms linear;
+  transform: translateX(calc(var(--open, 0.62) * -101%));
+  transition: transform 220ms cubic-bezier(0.3, 0, 0.2, 1);
 }
 
 .doorway .door--right {
-  transform: translateX(calc(var(--open) * 101%));
+  transform: translateX(calc(var(--open, 0.62) * 101%));
 }
 
 .lift-panel {
@@ -403,14 +415,13 @@ section {
 .lift-panel a:nth-child(6) { --floor: 5; }
 .lift-panel a:nth-child(7) { --floor: 6; }
 
-.lift-panel a,
-.floor-panel a {
+.lift-panel a {
   align-items: center;
   border: 1px solid #a3a797;
   border-radius: 50%;
   color: #fff;
   display: flex;
-  font: 600 17px/1 var(--font-heading), Arial, sans-serif;
+  font: 600 17px/1 var(--font), Arial, sans-serif;
   height: 48px;
   justify-content: center;
   text-decoration: none;
@@ -418,43 +429,30 @@ section {
   width: 48px;
 }
 
-.lift-panel a:hover,
-.floor-panel a:hover {
+.lift-panel a:hover {
   background: #45532a;
   color: #fff;
 }
 
-.lift-panel a[aria-current],
-.floor-panel a[aria-current] {
+.lift-panel a[aria-current] {
   background: #fff;
   color: var(--green);
 }
 
-/* Service pages: the panel, then the doors open on the photograph */
-.floor-panel {
-  background: var(--green);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 14px var(--gutter);
+/* Service pages: the doors open once on arrival */
+.lift--arrived .door {
+  animation: door-left 1200ms 300ms cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
-.arrival {
-  background: #0c1101;
-  --mark: clamp(110px, 15vw, 220px);
-  overflow: hidden;
-  position: relative;
-}
-
-.arrival .door {
-  animation: door-left 1100ms 250ms cubic-bezier(0.7, 0, 0.2, 1) both;
-}
-
-.arrival .door--right {
+.lift--arrived .door--right {
   animation-name: door-right;
 }
 
 @keyframes door-left {
+  from {
+    transform: none;
+  }
+
   to {
     transform: translateX(-101%);
     visibility: hidden;
@@ -462,68 +460,112 @@ section {
 }
 
 @keyframes door-right {
+  from {
+    transform: none;
+  }
+
   to {
     transform: translateX(101%);
     visibility: hidden;
   }
 }
 
-/* Mandates as key tags on a rail */
-.key-board {
+/* Mandates: the place is the headline */
+.mandates-intro {
+  align-items: baseline;
   display: grid;
-  gap: 48px;
+  gap: 16px 32px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
 
-.key-board h2 + p {
-  margin-top: 16px;
-}
-
-.keys {
-  border-top: 6px solid var(--green);
+.mandates li {
+  align-items: baseline;
+  border-top: 1px solid var(--line);
   display: grid;
-  gap: 32px clamp(16px, 2.5vw, 36px);
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px 32px;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: clamp(20px, 2.4vw, 34px) 0;
 }
 
-.keys li {
-  color: #fff;
-  isolation: isolate;
-  margin-top: 44px;
-  max-width: 320px;
-  min-height: 230px;
-  padding: 72px clamp(14px, 1.8vw, 26px) 24px;
-  position: relative;
+.mandates li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-/* The tag, then the cord it hangs from */
-.keys li::before {
-  background: radial-gradient(circle at 50% 26px, #fff 8px, var(--green) 9px);
-  clip-path: polygon(22% 0, 78% 0, 100% 48px, 100% 100%, 0 100%, 0 48px);
-  content: "";
-  inset: 0;
-  position: absolute;
-  z-index: -1;
+.mandates h3 {
+  font-size: clamp(34px, 5.4vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
-.keys li::after {
-  background: var(--soft);
-  content: "";
-  height: 72px;
-  left: calc(50% - 1px);
-  position: absolute;
-  top: -44px;
-  width: 2px;
-}
-
-.keys small {
-  color: var(--pale);
+.mandates span {
+  color: var(--soft);
   display: block;
   font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
-.keys p {
-  color: var(--pale);
+.mandates h3 span {
   margin-top: 8px;
+}
+
+.mandates p {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.split .mandates h3 {
+  font-size: clamp(30px, 3.2vw, 48px);
+}
+
+/* Services index: a bank of lifts */
+.lift-bank {
+  display: grid;
+  gap: clamp(48px, 5vw, 80px) clamp(24px, 3vw, 48px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lift-bank a {
+  display: block;
+  text-decoration: none;
+}
+
+.lift-bank a:hover {
+  color: inherit;
+}
+
+.lift-bank .doorway {
+  --mark: 96px;
+  aspect-ratio: 4 / 5;
+}
+
+.lift-bank img {
+  height: 100%;
+}
+
+.lift-bank .door {
+  transition-duration: 500ms;
+}
+
+.lift-bank a:hover .doorway,
+.lift-bank a:focus-visible .doorway {
+  --open: 1;
+}
+
+.bank-number {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.lift-bank .h3 {
+  margin: 24px 0 6px;
 }
 
 /* Page openings */
@@ -542,47 +584,6 @@ section {
   flex-wrap: wrap;
   gap: 12px 26px;
   margin-top: 26px;
-}
-
-.wide-image {
-  height: min(66vh, 680px);
-}
-
-/* Service grid */
-.service-grid {
-  column-gap: 32px;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  row-gap: clamp(48px, 6vw, 88px);
-}
-
-.service-grid a {
-  grid-column: span 7;
-  text-decoration: none;
-}
-
-.service-grid a:nth-child(4n + 2),
-.service-grid a:nth-child(4n + 3) {
-  grid-column: span 5;
-}
-
-.service-grid a:hover {
-  color: inherit;
-}
-
-.service-grid img {
-  height: clamp(240px, 31vw, 460px);
-}
-
-.service-grid .h3 {
-  margin: 22px 0 8px;
-  max-width: 24ch;
-}
-
-.service-grid a:hover h2 {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .services-index {
@@ -828,7 +829,7 @@ section {
   border-radius: 0;
   color: var(--ink);
   display: block;
-  font: 400 16px/1.4 var(--font-body), Arial, sans-serif;
+  font: 400 16px/1.4 var(--font), Arial, sans-serif;
   height: 50px;
   padding: 0 14px;
   width: 100%;
@@ -986,6 +987,7 @@ section {
     height: 46svh;
     order: -1;
     padding: 10px 0;
+    top: 0;
     z-index: 1;
   }
 
@@ -994,7 +996,32 @@ section {
   }
 
   .doorway {
-    border-width: 8px 8px 0;
+    border-width: 7px 7px 4px;
+  }
+
+  .lift--arrived {
+    position: static;
+  }
+
+  .lift-bank {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lift-bank .doorway {
+    aspect-ratio: 1;
+  }
+
+  .mandates-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mandates li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mandates h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
   }
 
   .lift-panel {
@@ -1006,17 +1033,6 @@ section {
   .lift-panel a {
     height: 44px;
     order: 0;
-    width: 44px;
-  }
-
-  .floor-panel {
-    gap: 6px;
-    justify-content: center;
-    padding-inline: 12px;
-  }
-
-  .floor-panel a {
-    height: 44px;
     width: 44px;
   }
 
@@ -1039,18 +1055,17 @@ section {
     transform: none;
   }
 
-  .keys {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 0;
-  }
-
   .split,
   .brief--plain {
     gap: 32px;
   }
 
+  :where(.site-header--dark ~ main [id]) {
+    scroll-margin-top: 0;
+  }
+
   .logo {
-    font-size: 19px;
+    font-size: 18px;
     gap: 9px;
   }
 
@@ -1060,10 +1075,13 @@ section {
   }
 
   .site-header .button {
-    padding: 0 16px;
+    font-size: 15px;
+    padding: 0 14px;
   }
 
   .site-header {
+    height: auto;
+    position: static;
     flex-wrap: wrap;
     gap: 0 12px;
     padding-bottom: 4px;
@@ -1074,14 +1092,6 @@ section {
     flex-basis: 100%;
     gap: 26px;
     order: 1;
-  }
-
-  .wide-image {
-    height: 52vh;
-  }
-
-  .service-grid a:nth-child(n) {
-    grid-column: 1 / -1;
   }
 
   .people img {
@@ -1101,17 +1111,18 @@ section {
 
 @media (max-width: 380px) {
   .logo {
-    font-size: 17px;
-    gap: 8px;
+    font-size: 16px;
+    gap: 7px;
   }
 
   .logo img {
-    height: 32px;
-    width: 32px;
+    height: 30px;
+    width: 30px;
   }
 
   .site-header .button {
-    padding: 0 14px;
+    font-size: 14px;
+    padding: 0 10px;
   }
 }
 
@@ -1122,7 +1133,7 @@ section {
     transition: none !important;
   }
 
-  .arrival .door {
+  .lift--arrived .door {
     display: none;
   }
 }

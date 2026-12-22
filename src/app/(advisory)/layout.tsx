@@ -11,16 +11,9 @@ export const revalidate = 86400;
 
 const montserrat = localFont({
   src: "../fonts/montserrat-latin.woff2",
-  variable: "--font-heading",
+  variable: "--font",
   display: "swap",
   weight: "400 700",
-});
-
-const instrumentSans = localFont({
-  src: "../fonts/instrument-sans-latin.woff2",
-  variable: "--font-body",
-  display: "swap",
-  weight: "400 600",
 });
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION_ADVISORY?.trim();
@@ -63,7 +56,7 @@ export default function AdvisoryRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${instrumentSans.variable}`}>
+    <html lang="en-IN" className={montserrat.variable}>
       <body>
         <AnalyticsProvider />
         {children}
