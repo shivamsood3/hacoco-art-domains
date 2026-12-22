@@ -104,7 +104,7 @@ export function SiteHeader({ site, activePath }: SiteChromeProps) {
   }
 
   return (
-    <header className="site-header">
+    <header className={`site-header${site.slug === "advisory" ? " site-header--advisory" : ""}`}>
       <div className="flex items-center justify-between gap-5 border-b border-subtle py-5">
         <Link href="/" className="min-w-0">
           <p className="text-[10px] uppercase tracking-[0.32em] text-[var(--textSoft)]">
@@ -208,7 +208,7 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
   const investorLinks = site.navigation.slice(0, 4);
 
   return (
-    <footer className="section-shell py-10">
+    <footer className={`section-shell py-10${site.slug === "advisory" ? " site-footer--advisory" : ""}`}>
       <div className="grid gap-8 border-t border-subtle pt-8 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
         <div>
           <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--textSoft)]">
