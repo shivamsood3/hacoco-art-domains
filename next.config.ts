@@ -32,6 +32,9 @@ const hotelPages = {
   "hotel-advisory": "/hotel-advisory",
 };
 
+const southDelhiGuide =
+  "south-delhi-property-investment-guide-defence-colony-gk-vasant-vihar";
+
 // Paths on those domains that are files or shared handlers rather than pages.
 const sharedPaths = [
   "advisory-site", // already rewritten: beforeFiles rules run in sequence
@@ -53,6 +56,11 @@ const sharedPaths = [
 ].join("|");
 
 const nextConfig: NextConfig = {
+  // These two are made on request, so they need the article files at hand.
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./content/articles/*.md"],
+    "/llms.txt": ["./content/articles/*.md"],
+  },
   allowedDevOrigins: [
     "hacococapital.local",
     "investwithhacoco.local",
@@ -104,6 +112,22 @@ const nextConfig: NextConfig = {
         destination: `https://hacocoadvisory.com${page}`,
         permanent: true,
       })),
+      // Invest With Hacoco is served to every other host.
+      ...Object.entries({
+        "": "",
+        "/south-delhi-real-estate-investment-guide": `/${southDelhiGuide}`,
+        "/best-places-to-buy-property-in-south-delhi": `/${southDelhiGuide}`,
+        "/builder-floors-in-south-delhi": `/${southDelhiGuide}`,
+        "/nri-guide-to-buying-south-delhi-real-estate":
+          "/dubai-real-estate-free-zone-company-setup-investor-guide",
+        "/:slug": "/:slug",
+      }).map(([from, to]) => ({
+        source: `/blog${from}`,
+        missing: advisoryHost,
+        destination: `/market-intelligence${to}`,
+        permanent: true,
+      })),
+      { source: "/invest-preview", destination: "/", permanent: false },
       { source: "/og-hacococapital.png", destination: "/images/capital/og.jpg", permanent: true },
       { source: "/capital-site/:path*", destination: "/:path*", permanent: true },
       { source: "/advisory-site/:path*", destination: "/:path*", permanent: true },
@@ -117,13 +141,6 @@ const nextConfig: NextConfig = {
           source: `/:path((?!${sharedPaths}).*)`,
           has: advisoryHost,
           destination: "/advisory-site/:path",
-        },
-        {
-          source: "/",
-          has: [
-            { type: "host", value: "hacoco-art-domains-git-invest-.+\\.vercel\\.app" },
-          ],
-          destination: "/invest-preview",
         },
         { source: "/", has: capitalHost, destination: "/capital-site" },
         {

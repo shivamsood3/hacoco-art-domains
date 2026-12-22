@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 
 import { capitalInsights } from "@/lib/capital-content";
 import { deals } from "@/lib/capital-pages";
-import { investorBlogPosts, investorInsightsBasePath } from "@/lib/blog";
+import { articleHref, articles, articlesPath } from "@/lib/articles";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import {
   investorMarketPages,
@@ -27,8 +27,8 @@ export async function GET() {
       investorMarketsBasePath,
       ...investorListings.map((listing) => `/opportunities/${listing.slug}`),
       investorServicesBasePath,
-      investorInsightsBasePath,
-      ...investorBlogPosts.map((post) => `${investorInsightsBasePath}/${post.slug}`),
+      articlesPath,
+      ...articles.map(articleHref),
       ...investorServicePages.map((page) => `${investorServicesBasePath}/${page.slug}`),
       ...investorMarketPages.map((page) => `${investorMarketsBasePath}/${page.slug}`),
     );
@@ -55,13 +55,20 @@ export async function GET() {
     );
   }
 
+  const revised =
+    site.slug === "investor"
+      ? new Map(articles.map((article) => [articleHref(article), article.updated ?? article.date]))
+      : new Map<string, string>();
+  if (revised.size) revised.set(articlesPath, [...revised.values()].sort().at(-1)!);
+
   const urls = paths
     .map((path) => {
-      const priority = path === "" ? "1.0" : path === investorInsightsBasePath ? "0.8" : "0.6";
+      const priority = path === "" ? "1.0" : path === articlesPath ? "0.8" : "0.6";
 
       return [
         "  <url>",
         `    <loc>${escapeXml(`${baseUrl}${path}`)}</loc>`,
+        ...(revised.has(path) ? [`    <lastmod>${revised.get(path)}</lastmod>`] : []),
         `    <priority>${priority}</priority>`,
         "  </url>",
       ].join("\n");

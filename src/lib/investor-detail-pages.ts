@@ -6,10 +6,6 @@ export type InvestorDetailPage = {
   title: string;
   eyebrow: string;
   description: string;
-  image: {
-    src: string;
-    alt: string;
-  };
   keywords: string[];
   highlights: string[];
   sections: Array<{
@@ -25,10 +21,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Off Plan Property Investments",
     description:
       "Primary investments across Delhi NCR, Goa and Dubai/UAE reviewed through developer quality, RERA or escrow comfort, payment schedule, handover risk and resale depth.",
-    image: {
-      src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85",
-      alt: "Modern towers under development",
-    },
     keywords: [
       "off plan property investment",
       "Delhi NCR primary property",
@@ -50,7 +42,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "How we diligence the opportunity",
+        heading: "How we check a project",
         body: [
           "The review starts with the buyer's mandate: geography, ticket size, hold period, yield expectation, currency preference and ability to manage construction risk. From there we compare the project against ready stock, competing launches and future tenant or buyer demand.",
           "A good off plan investment should not depend only on market appreciation. It should make sense as a completed property, with a clear reason why future buyers or tenants will care about that location and product.",
@@ -78,10 +70,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Prime Homes and Builder Floors",
     description:
       "Filtered South Delhi homes across Defence Colony, Greater Kailash, Vasant Vihar, Anand Niketan, Panchsheel Park and other established colonies.",
-    image: {
-      src: "/images/investor/jor-bagh.jpeg",
-      alt: "Hacoco villa opportunity in Jor Bagh, New Delhi",
-    },
     keywords: [
       "South Delhi builder floors",
       "Defence Colony property",
@@ -131,10 +119,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Dubai Property Investment",
     description:
       "Dubai and UAE property shortlists across off plan projects, ready income assets, villa communities, branded residences and family-led long-hold opportunities.",
-    image: {
-      src: "/images/investor/dubai-marina.jpg",
-      alt: "Dubai Marina residential towers and waterfront",
-    },
     keywords: [
       "Dubai property investment",
       "UAE real estate investment",
@@ -149,7 +133,7 @@ export const investorServicePages: InvestorDetailPage[] = [
     ],
     sections: [
       {
-        heading: "The Dubai mandate",
+        heading: "What Dubai can do for you",
         body: [
           "Dubai can serve several purposes: rental income, currency diversification, family use, residency planning, business presence and global liquidity. Each purpose points to a different shortlist.",
           "Hacoco helps buyers compare communities, developers, payment schedules, ready stock and future supply so the investment is not driven only by launch momentum.",
@@ -170,7 +154,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "A global buyer lens",
+        heading: "Slowing the decision down",
         body: [
           "Dubai is attractive because it is open, liquid and globally understood. That openness also means buyers are exposed to aggressive launches, crowded narratives and projects that sell faster than they can be properly evaluated.",
           "We help buyers slow the decision down. The better Dubai acquisition has a clear use case, sensible entry, defensible location, clean payment path and a realistic exit buyer.",
@@ -184,10 +168,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Dubai Free Zone Company Setup",
     description:
       "Dubai free zone setup support for entrepreneurs, trading families and investors who need activity fit, documentation coordination, visa planning and banking readiness.",
-    image: {
-      src: "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1600&q=85",
-      alt: "Dubai business towers and city skyline",
-    },
     keywords: [
       "Dubai free zone company setup",
       "start company in Dubai",
@@ -216,7 +196,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "How we frame the setup",
+        heading: "Where we start",
         body: [
           "The starting point is the activity, not the package price. Consulting, trading, holding, services and regional operating businesses may need different free zones, office commitments, visa planning and banking preparation.",
           "Hacoco helps coordinate the question set before introductions are made: ownership, activity, invoicing flow, client geography, visa requirement, expected banking profile and whether UAE property sits alongside the company plan.",
@@ -237,10 +217,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Goa Villas and Second Homes",
     description:
       "Goa villa and second-home acquisition across selected micro markets, reviewed for title, permissions, location quality, management and rental potential.",
-    image: {
-      src: "/images/investor/goa.jpg",
-      alt: "Goa villa and coastal second-home context",
-    },
     keywords: [
       "Goa villas",
       "Goa second homes",
@@ -269,7 +245,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "What makes a villa investment grade",
+        heading: "What makes a villa worth buying",
         body: [
           "A Goa asset needs more than charm. We look at title comfort, access, water, power, permissions, design quality, staffing, maintenance, rental manager capability, occupancy assumptions and the ease of eventual resale.",
           "The best opportunities usually combine lifestyle utility with a realistic operating plan. A weak villa may photograph well and still become expensive to own.",
@@ -290,10 +266,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Land Acquisition",
     description:
       "Specialised land acquisition across North India corridors including Baghpat, Haridwar, Neemrana, Jewar, Dehradun, Mussoorie foothills, Kotabagh and Bejunia.",
-    image: {
-      src: "/images/investor/haridwar-land.jpg",
-      alt: "Hacoco land opportunity on the Haridwar Dehradun corridor",
-    },
     keywords: [
       "North India land acquisition",
       "Baghpat land investment",
@@ -323,7 +295,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Corridors are not enough",
+        heading: "A new road is not enough",
         body: [
           "The phrase near an expressway can hide a wide range of outcomes. A parcel near the wrong access point, with weak approach or difficult title, may not benefit from the larger infrastructure story.",
           "Hacoco evaluates the exact asset: road width, distance from meaningful access, land use, mutation history, ownership fragmentation, drainage, conversion pathway, local demand and the likely future buyer.",
@@ -344,10 +316,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "France Vineyard Opportunities",
     description:
       "Selective vineyard opportunities in France for families seeking international hard-asset diversification, lifestyle utility and operating-asset exposure.",
-    image: {
-      src: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1600&q=85",
-      alt: "French vineyard rows",
-    },
     keywords: [
       "France vineyard investment",
       "vineyards for sale France",
@@ -383,7 +351,7 @@ export const investorServicePages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "How the mandate is framed",
+        heading: "Deciding what the vineyard is for",
         body: [
           "Some families look for a lifestyle estate. Others want a functioning operating asset, hospitality potential or a long-term family holding. Each purpose changes the diligence path.",
           "The first step is to define the role of the asset inside the family's broader portfolio before a specific estate is recommended.",
@@ -397,10 +365,6 @@ export const investorServicePages: InvestorDetailPage[] = [
     title: "Remote Acquisition Support",
     description:
       "A structured acquisition process for NRIs and overseas buyers who need shortlisting, coordination and professional review before travel or capital commitment.",
-    image: {
-      src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85",
-      alt: "Quiet advisory office",
-    },
     keywords: [
       "NRI property investment",
       "remote property buying India",
@@ -453,15 +417,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "South Delhi Homes",
     description:
       "Builder floors, bungalows and redevelopment assets across Defence Colony, Greater Kailash, Vasant Vihar, Anand Niketan, Panchsheel Park and other prime colonies.",
-    image: {
-      src: "/images/investor/defence-colony-b-block.jpeg",
-      alt: "B Block Defence Colony bungalow opportunity in New Delhi",
-    },
     keywords: ["South Delhi homes", "builder floors South Delhi", "Defence Colony", "Greater Kailash"],
     highlights: ["Scarce colony land", "Resale depth", "End-use demand", "Documentation-sensitive"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "South Delhi is a capital preservation market where scarcity, address and land share do much of the heavy lifting. The best purchases are usually micro-market decisions built around block, lane, plot and title.",
           "Hacoco helps buyers compare the real trade-offs between new floors, resale floors, redevelopment assets and rare bungalow opportunities.",
@@ -475,7 +435,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "What Hacoco checks",
+        heading: "What we check",
         body: [
           "We screen for seller intent, comparable evidence, parking clarity, collaboration terms, land share, construction age, floor quality, lane width and professional document review before treating a property as worth serious buyer time.",
           "The goal is fewer site visits and stronger conviction. For South Delhi, a short list should feel narrow because the market rewards precision.",
@@ -489,7 +449,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This market suits buyers seeking capital preservation, family occupation, address value and a recognised resale pool. It is less suitable for buyers whose main objective is high current yield or a quick speculative exit.",
           "The main risks are opaque pricing, excessive seller expectations, title complexity, weak parking, overpaying for finish, collaboration ambiguity and liquidity friction at very high ticket sizes.",
@@ -510,15 +470,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Delhi NCR Off Plan",
     description:
       "Primary projects across Gurugram, Dwarka Expressway, SPR, New Gurgaon, Noida, Greater Noida and emerging NCR corridors.",
-    image: {
-      src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85",
-      alt: "City towers",
-    },
     keywords: ["Delhi NCR off plan", "Gurugram primary property", "Noida new launches"],
     highlights: ["RERA review", "Developer selection", "Launch price discipline", "Future supply check"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "Delhi NCR primary investments work best where infrastructure, employment access, developer credibility and future end-user demand converge.",
           "Hacoco evaluates whether the project can compete after handover, not only whether the launch payment plan looks attractive today.",
@@ -532,7 +488,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Risk lens",
+        heading: "The risks",
         body: [
           "Hacoco reviews project registration, land status, payment schedule, construction progress, developer balance sheet behaviour, competing supply and likely resale depth after possession.",
           "A buyer should understand what happens if exit before handover is not available. If the asset does not work as a completed home or rental product, the entry is weaker than it appears.",
@@ -546,7 +502,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This market can suit buyers seeking developer-led growth exposure, staged payments and entry into an improving corridor. It is less suitable for buyers who need immediate rental income or cannot tolerate delay and execution risk.",
           "The main risks are weak developer delivery, infrastructure delays, payment-plan driven pricing, thin resale before possession, high density, poor maintenance planning and a future buyer pool that is narrower than the launch narrative suggests.",
@@ -567,22 +523,18 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Dubai Property",
     description:
       "Primary off plan, ready yield, branded residences, family communities and UAE market access for Indian and global buyers.",
-    image: {
-      src: "/images/investor/dubai-marina.jpg",
-      alt: "Dubai Marina waterfront and high-rise towers",
-    },
     keywords: ["Dubai property", "Dubai off plan", "UAE real estate"],
     highlights: ["Global buyer access", "Escrow framework", "Rental depth", "Currency diversification"],
     sections: [
       {
-        heading: "Market overview",
+        heading: "In short",
         body: [
           "Dubai is a global real estate market with several different buyer motives sitting inside one city: rental income, family use, business migration, currency diversification, residency planning and long-hold lifestyle ownership.",
           "The market is not a single skyline story. A Dubai Marina duplex, a Downtown branded residence, a Business Bay apartment, a Dubai Hills family home, a Palm Jumeirah asset and a JVC off plan unit all carry different tenant pools, service charges, exit buyers and holding behaviour.",
         ],
       },
       {
-        heading: "The Hacoco view",
+        heading: "Our view",
         body: [
           "We like Dubai when the buyer has a written reason to own there and the asset can stand up to completed-market scrutiny. We are more cautious when the purchase is driven only by launch scarcity, payment-plan comfort or an advertised yield that has not been converted into net owner return.",
           "Scarcity is genuine in certain waterfront, prime, branded, villa and family-community segments. It is less genuine where similar units can be launched or handed over in volume. The discipline is to separate city-level strength from building-level risk.",
@@ -659,15 +611,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Goa Villas",
     description:
       "Second homes and managed rental villas across selected Goa micro markets where title, permissions and operating quality can support long-hold value.",
-    image: {
-      src: "/images/investor/goa.jpg",
-      alt: "Goa villa and coastal second-home context",
-    },
     keywords: ["Goa villas", "Goa second homes", "Goa real estate"],
     highlights: ["Lifestyle utility", "Managed rental potential", "Scarce micro markets", "Permission review"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "Goa rewards local selectivity. A villa is both a home and an operating asset, with rental management, maintenance and permissions shaping the outcome.",
           "Hacoco screens for use case, title comfort, location quality, management and realistic income assumptions.",
@@ -681,7 +629,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Diligence focus",
+        heading: "What we check in Goa",
         body: [
           "Hacoco reviews title comfort, access, water and power, permissions, coastal or village constraints, management partner quality, maintenance cost and realistic rental assumptions.",
           "A villa that is difficult to maintain, operate or resell can quickly become a lifestyle liability. The underwriting has to be practical.",
@@ -695,7 +643,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "Goa suits buyers who value lifestyle utility, second-home use, managed rental potential or long-hold scarcity in selected micro markets. It is less suitable for buyers seeking predictable passive income with no operating involvement.",
           "The main risks are unclear title, permission gaps, weak access, unrealistic rental projections, high maintenance, poor property management, seasonality and buying emotion without an operating plan.",
@@ -716,15 +664,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Jewar and YEIDA Land",
     description:
       "Airport influenced land and plotted opportunities around Jewar and the Yamuna Expressway, reviewed with planning, access and exit-buyer context.",
-    image: {
-      src: "/images/investor/jaipur-land.jpg",
-      alt: "Large North India land parcel used for corridor investment review",
-    },
     keywords: ["Jewar land", "YEIDA land", "Yamuna Expressway"],
     highlights: ["Airport influence", "Planning context", "Industrial demand", "Long-hold optionality"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "The Jewar and YEIDA story is driven by airport-led infrastructure, industrial planning, logistics, plotted development and long-duration urbanisation.",
           "Hacoco reviews exact location, access, land use, title and realistic exit demand before treating land as investable.",
@@ -773,29 +717,25 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Baghpat and Haridwar Belt",
     description:
       "Delhi-Dehradun Expressway influenced land across Baghpat, Baraut, Haridwar, Rishikesh access and related hospitality or plotted opportunities.",
-    image: {
-      src: "/images/investor/haridwar-land.jpg",
-      alt: "Hacoco land opportunity on the Haridwar Dehradun corridor",
-    },
     keywords: ["Baghpat land", "Haridwar land", "Delhi Dehradun Expressway"],
     highlights: ["Expressway access", "Hospitality demand", "Plotted potential", "Conversion-sensitive"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "The Delhi-Dehradun access story can support select land, plotted, hospitality and farmhouse opportunities along the route. The opportunity is location-specific, not corridor-wide.",
           "Hacoco filters for interchanges, access, land use, conversion comfort, flood and drainage risk, and the future buyer profile.",
         ],
       },
       {
-        heading: "Baghpat to Haridwar logic",
+        heading: "From Baghpat to Haridwar",
         body: [
           "Baghpat and Baraut can benefit from improved access to Delhi and regional movement, while Haridwar and Rishikesh-linked areas may support hospitality, wellness, plotted and second-home demand.",
           "The attractive thesis is not just distance from Delhi. It is whether the parcel sits near meaningful access, can be legally used for the intended purpose and has a future buyer beyond the current seller's story.",
         ],
       },
       {
-        heading: "Risk lens",
+        heading: "The risks",
         body: [
           "Hacoco reviews road approach, drainage, title chain, land use, conversion pathway, local disputes, environmental issues and whether development cost makes the purchase sensible.",
           "This is a corridor where discipline matters. The best asset may not be the cheapest land, but the land with the cleanest path to use and exit.",
@@ -809,7 +749,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This market may suit long-duration buyers who can accept field diligence and uncertain timing. It is less suitable for buyers who need immediate income or quick liquidity.",
           "The main risks are poor approach, unclear conversion, local disputes, environmental constraints, overpaying for broad expressway proximity and buying scenic or cheap land that has no practical use path.",
@@ -830,22 +770,18 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Neemrana and DMIC",
     description:
       "Industrial, warehousing and highway-linked land in the Khushkhera-Bhiwadi-Neemrana belt for buyers seeking corridor-led exposure.",
-    image: {
-      src: "/images/investor/neemrana-land.jpg",
-      alt: "Neemrana land and development corridor",
-    },
     keywords: ["Neemrana land", "DMIC real estate", "industrial corridor land"],
     highlights: ["Industrial logic", "Highway access", "Warehousing demand", "Land use discipline"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "Neemrana is an industrial and employment-led corridor, not a pure lifestyle market. Its strongest cases connect to manufacturing, logistics, warehousing and highway access.",
           "Hacoco focuses on land with credible future use, not random agricultural parcels sold on broad corridor excitement.",
         ],
       },
       {
-        heading: "Industrial corridor lens",
+        heading: "Why industry matters here",
         body: [
           "The Neemrana, Bhiwadi and Khushkhera belt should be reviewed through employment, logistics, manufacturing, warehousing and access, not only through residential appreciation.",
           "A good land case has clear road connectivity, realistic land use, proximity to demand and a reason an industrial, commercial or plotted buyer would want it later.",
@@ -866,7 +802,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This market can suit buyers seeking industrial-corridor exposure or land that could appeal to a commercial user later. It is less suitable for buyers who want lifestyle utility or predictable residential rental income.",
           "The main risks are weak access, unclear permitted use, thin end-user demand, fragmented title, overpaying for corridor branding and assuming industrial activity will lift every parcel equally.",
@@ -887,15 +823,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "Dehradun Foothills",
     description:
       "Delhi-Dehradun and Mussoorie access areas, including Dehradun, Mussoorie foothills, Kotabagh, Bejunia near Kaladhungi and related second-home land.",
-    image: {
-      src: "/images/investor/haridwar-land.jpg",
-      alt: "Hacoco land opportunity used for Uttarakhand foothill acquisition review",
-    },
     keywords: ["Dehradun land", "Mussoorie foothills", "Kotabagh", "Bejunia Kaladhungi"],
     highlights: ["Second-home demand", "Access-led value", "Buildability review", "Permission-sensitive"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "Foothill land can appeal to families seeking weekend access, boutique hospitality, wellness use or quiet land banking.",
           "Hacoco reviews slope, road width, water, forest boundary, construction rules, title and local permissions before recommending a serious next step.",
@@ -909,7 +841,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Kotabagh and Bejunia lens",
+        heading: "Kotabagh and Bejunia",
         body: [
           "Kotabagh and Bejunia near Kaladhungi can appeal to buyers seeking quieter lifestyle land near forest, hill and weekend-use demand. The opportunity requires careful checks on access, ownership, land use and practical development cost.",
           "Hacoco helps buyers avoid buying scenery without a plan. A beautiful parcel still needs legal clarity, buildability and a credible exit buyer.",
@@ -923,7 +855,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This market suits buyers who can hold patiently and value lifestyle or hospitality optionality. It is less suitable for buyers who want predictable income, simple maintenance or rapid resale.",
           "The main risks are poor buildability, unclear access, water constraints, forest or environmental limitations, seasonal maintenance, title complexity and overpaying for scenery that cannot be converted into use.",
@@ -944,15 +876,11 @@ export const investorMarketPages: InvestorDetailPage[] = [
     title: "France Vineyards",
     description:
       "Available vineyard opportunities for diversification, lifestyle utility and operating-asset exposure, reviewed through specialist diligence.",
-    image: {
-      src: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1600&q=85",
-      alt: "Vineyard rows",
-    },
     keywords: ["France vineyards", "vineyard investment", "wine estate"],
     highlights: ["Hard asset diversification", "Operating business exposure", "Lifestyle utility", "Specialist diligence"],
     sections: [
       {
-        heading: "Market thesis",
+        heading: "In short",
         body: [
           "French vineyards can suit families seeking differentiated real-asset exposure beyond residential property. They require specialist operating and legal diligence.",
           "Hacoco can help frame whether the opportunity is a passion asset, business asset, lifestyle investment or long-term family holding.",
@@ -966,7 +894,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Diligence standard",
+        heading: "What needs checking",
         body: [
           "Hacoco helps frame the opportunity, but specialist legal, tax, agricultural and operating advice is essential. Capex, staffing, yield variability and market route must be understood before the purchase is treated as serious.",
           "This category is best for families comfortable with operating complexity and a long horizon.",
@@ -980,7 +908,7 @@ export const investorMarketPages: InvestorDetailPage[] = [
         ],
       },
       {
-        heading: "Investor fit and risks",
+        heading: "Who it suits, and the risks",
         body: [
           "This category can suit families seeking international diversification, lifestyle utility and a long-term operating asset. It is less suitable for buyers who want passive ownership or simple resale liquidity.",
           "The main risks are agricultural volatility, capex, staffing, local legal and tax complexity, production quality, distribution weakness and mistaking a romantic asset for a financially coherent one.",

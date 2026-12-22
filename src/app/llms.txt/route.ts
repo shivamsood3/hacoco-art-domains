@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 
 import { capitalInsights } from "@/lib/capital-content";
 import { capitalQuestions, deals } from "@/lib/capital-pages";
-import { investorBlogPosts, investorInsightsBasePath } from "@/lib/blog";
+import { articleHref, articles, articlesPath } from "@/lib/articles";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import {
   investorMarketPages,
@@ -125,9 +125,9 @@ function buildRealEstateContent(
       ),
       `- Services: ${baseUrl}${investorServicesBasePath}`,
       `- Markets: ${baseUrl}${investorMarketsBasePath}`,
-      `- Market Intelligence: ${baseUrl}${investorInsightsBasePath}`,
-      ...investorBlogPosts.map(
-        (post) => `- ${post.title}: ${baseUrl}${investorInsightsBasePath}/${post.slug}`,
+      `- Market Intelligence: ${baseUrl}${articlesPath}`,
+      ...articles.map(
+        (article) => `- ${article.title}: ${baseUrl}${articleHref(article)}`,
       ),
       ...investorServicePages.map(
         (page) => `- Service: ${page.title}: ${baseUrl}${investorServicesBasePath}/${page.slug}`,

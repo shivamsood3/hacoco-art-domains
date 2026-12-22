@@ -522,13 +522,13 @@ export const siteConfigs: Record<string, SiteConfig> = {
       ],
     },
     navigation: [
-      { label: "Invest", href: "#approach" },
-      { label: "Family Offices", href: "/family-offices" },
-      { label: "Markets", href: "#markets" },
+      { label: "Land", href: "/services/north-india-land-acquisition" },
+      { label: "Family offices", href: "/family-offices" },
+      { label: "Services", href: "/services" },
+      { label: "Markets", href: "/markets" },
       { label: "Opportunities", href: "/listings" },
       { label: "Intelligence", href: "/market-intelligence" },
       { label: "About", href: "/about" },
-      { label: "Speak to Hacoco", href: "/contact" },
     ],
     navCtaLabel: "Speak to Hacoco",
     hero: {
@@ -731,62 +731,62 @@ export const siteConfigs: Record<string, SiteConfig> = {
       },
       faq: {
         eyebrow: "FAQ",
-        title: "Questions buyers ask before reviewing options.",
+        title: "Questions buyers ask",
         items: [
           {
             question: "Can I request one specific market only?",
             answer:
-              "Yes. You can request only South Delhi, only primary off plan, only Dubai/UAE, only Goa, only North India land, or only vineyard diversification. The process is shaped around your mandate.",
+              "Yes. Tell us it is only South Delhi, only Dubai or only land, and we will look there and nowhere else.",
           },
           {
             question: "Does Hacoco work as a South Delhi property broker?",
             answer:
-              "Yes. Hacoco works as a private property broker and acquisition advisor for qualified buyers reviewing builder floors, bungalows, redevelopment assets and select plots across established South Delhi neighbourhoods.",
+              "Yes. We are a private property broker and adviser for buyers looking at builder floors, bungalows, redevelopment and plots in the established South Delhi colonies.",
           },
           {
             question: "Which South Delhi neighbourhoods do you cover?",
             answer:
-              "Coverage includes Defence Colony, Greater Kailash, Vasant Vihar, Panchsheel Park, Anand Niketan, Jor Bagh, Sunder Nagar, Golf Links and other established South Delhi colonies, subject to the buyer's mandate and available opportunities.",
+              "Defence Colony, Greater Kailash, Vasant Vihar, Panchsheel Park, Anand Niketan, Jor Bagh, Sunder Nagar, Golf Links and the other established colonies around them.",
           },
           {
             question: "Can you help with Dubai company setup too?",
             answer:
-              "Yes. Hacoco can coordinate free zone company setup support, including activity fit, free zone selection, documentation, visa planning and banking readiness with relevant providers.",
+              "Yes. We help you choose a free zone that fits your work, and coordinate the papers, visas and bank preparation with local providers.",
           },
           {
             question: "Do you specialise in land acquisition?",
             answer:
-              "Yes. Hacoco has a focused land acquisition capability in northern India, including Baghpat, Haridwar, Neemrana, Jewar, Dehradun, Mussoorie foothills, Kotabagh, Bejunia and other corridors where title, access, planning and hold period need careful review.",
+              "Yes. Land in northern India is what we do most carefully: Baghpat, Haridwar, Neemrana, Jewar, Dehradun, the Mussoorie foothills, Kotabagh and Bejunia. We look at the title, access, planning and how long you may need to hold it.",
           },
           {
             question: "How do you evaluate off plan property investments?",
             answer:
-              "We review developer record, RERA or escrow comfort, land status, launch price against ready stock, payment plan, construction stage, future supply, rental depth and resale liquidity before recommending a project for serious review.",
+              "We look at the developer's record, RERA or escrow protection, the land, the price against finished homes nearby, the payment plan, the stage of construction, what else will be ready at the same time, and how easily it will rent or sell.",
           },
           {
             question: "Can you help compare Delhi NCR, Goa and Dubai off plan options?",
             answer:
-              "Yes. The comparison is built around the buyer's currency, hold period, use case, liquidity needs, risk appetite and whether the completed asset has tenant or resale demand.",
+              "Yes. We compare them on your currency, how long you will hold, what it is for, how soon you may need the money back and how much risk you are comfortable with.",
           },
           {
             question: "What makes a land parcel investable?",
             answer:
-              "A land parcel needs more than a growth story. We look for access, title comfort, mutation, land use, conversion pathway, road width, zoning, infrastructure timing, local demand and a realistic exit buyer.",
+              "More than a growth story. It needs proper access, clear title and mutation, a permitted use or a realistic way to change it, a wide enough road, and a likely next buyer.",
           },
           {
             question: "Do you handle documentation or legal advice directly?",
             answer:
-              "Hacoco coordinates the acquisition process and helps frame diligence, but legal, tax, compliance and technical reviews should be completed by qualified professionals appointed by the buyer.",
+              "We run the purchase and help list what must be checked. Your own lawyers, tax advisers and technical experts give the advice and sign off.",
           },
           {
             question: "Can you help with France vineyard opportunities?",
             answer:
-              "Yes, selectively. Vineyard opportunities require specialist legal, tax, agricultural and operating review. We help frame the mandate and coordinate the right review path when suitable opportunities are available.",
+              "Sometimes. A vineyard needs specialist legal, tax, farming and business review. We help you decide what you want from it and bring in the right people when a suitable one comes up.",
           },
           {
             question: "How quickly will I receive options?",
             answer:
-              "Clear briefs receive the fastest response. A useful brief includes market, ticket size, asset type, purpose, hold period, preferred timing and any non-negotiables around location or risk.",
+              "A clear brief gets the quickest reply. Tell us the place, the budget, the kind of property, what it is for, how long you will hold it, and anything you will not compromise on.",
           },
         ],
       },
@@ -847,7 +847,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
           name: "message",
           label: "Anything else we should know?",
           type: "textarea",
-          placeholder: "Location, timing, intended use or one non-negotiable.",
+          placeholder: "The place, the timing, what it is for, or one thing you will not compromise on.",
           fullWidth: true,
         },
       ],
@@ -856,7 +856,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
       eyebrow: "Request Received",
       title: "Your property brief is in.",
       message:
-        "We will review your preferences and respond with relevant real estate, land, off plan, Dubai setup or diversification options.",
+        "We will read it and reply with a question or a property worth looking at.",
     },
     footer: {
       copy: "Private real estate investment and acquisition across Delhi, NCR, Dubai and selected markets.",
