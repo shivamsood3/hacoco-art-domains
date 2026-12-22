@@ -9,7 +9,12 @@ export function normalizeHostname(host: string | null | undefined) {
     return defaultDomain;
   }
 
-  return host.toLowerCase().replace(/:\d+$/, "");
+  const name = host.toLowerCase().replace(/:\d+$/, "");
+
+  // Preview deployments of a "capital-*" branch show Hacoco Capital.
+  return /^hacoco-art-domains-git-capital-.+\.vercel\.app$/.test(name)
+    ? "hacococapital.com"
+    : name;
 }
 
 export function getSiteConfigFromHeaders(headerStore: HeaderStore) {
