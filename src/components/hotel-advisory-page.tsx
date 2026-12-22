@@ -49,9 +49,9 @@ function ServiceHub() {
             Hacoco Advisory works with owners, investors, developers and operators across hotel acquisition, sale, greenfield and brownfield development, M&amp;A, valuation and on-ground execution.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a className="primary-button" href="/#lead-form">
+            <Link className="primary-button" href="/#lead-form">
               Discuss a Hotel Mandate
-            </a>
+            </Link>
             <Link className="secondary-button" href="/team">
               Meet the Team
             </Link>
@@ -168,7 +168,7 @@ function ServiceDetail({ service }: { service: HospitalityService }) {
           <h1 className="font-display copy-balance mt-5 max-w-3xl text-[3.4rem] leading-[0.9] text-[var(--textStrong)] md:text-[5.2rem]">{service.title}</h1>
           <p className="lede mt-6 max-w-2xl">{service.summary}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a className="primary-button" href="/#lead-form">Discuss this mandate</a>
+            <Link className="primary-button" href="/#lead-form">Discuss this mandate</Link>
             <Link className="secondary-button" href="/hotel-advisory">All hotel services</Link>
           </div>
         </div>
