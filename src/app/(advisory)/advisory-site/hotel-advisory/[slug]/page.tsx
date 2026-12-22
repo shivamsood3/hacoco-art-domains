@@ -4,13 +4,11 @@ import { notFound } from "next/navigation";
 import {
   BriefSection,
   FaqSection,
-  MandateList,
   RuledList,
   ServiceArrival,
 } from "@/components/advisory/sections";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { advisoryServices } from "@/lib/advisory-content";
-import { mandates } from "@/lib/advisory-mandates";
 import { advisoryMetadata } from "@/lib/advisory-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -41,7 +39,6 @@ export default async function ServicePage({ params }: PageProps) {
   const service = await findService(params);
   if (!service) notFound();
 
-  const relatedMandates = mandates.filter((item) => item.relatedService === service.slug);
   const otherServices = advisoryServices.filter(({ slug }) => slug !== service.slug);
 
   return (
@@ -53,7 +50,16 @@ export default async function ServicePage({ params }: PageProps) {
         <p className="lead">{service.answer}</p>
       </section>
 
-      <section className="pair follows">
+      <section className="pair follows sides">
+        {service.sides.map((side) => (
+          <div key={side.who}>
+            <h2>{side.who}</h2>
+            <p>{side.copy}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="pair mist">
         <div>
           <h2>What we do</h2>
           <RuledList items={service.whatWeDo} />
@@ -64,7 +70,7 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="pair mist">
+      <section className="pair">
         <div>
           <h2>What you get</h2>
           <RuledList items={service.whatYouGet} />
@@ -80,13 +86,6 @@ export default async function ServicePage({ params }: PageProps) {
       </section>
 
       <FaqSection items={service.faq} />
-
-      {relatedMandates.length > 0 ? (
-        <section className="split follows">
-          <h2>Related mandates</h2>
-          <MandateList items={relatedMandates} />
-        </section>
-      ) : null}
 
       <section className="split follows">
         <h2>Other services</h2>

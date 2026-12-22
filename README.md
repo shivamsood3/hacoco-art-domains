@@ -4,7 +4,7 @@ Single Next.js codebase that renders three distinct landing pages by hostname.
 
 - `hacococapital.com`: private real estate capital access
 - `investwithhacoco.com`: South Delhi real estate buyer conversion and SEO blog
-- `hacocoadvisory.com`: hotel acquisition, development, M&A, valuation, and on-ground advisory
+- `hacocoadvisory.com`: hotel acquisitions and M&A, valuations, leasing, sales, and brand or management partners
 
 ## File Structure
 

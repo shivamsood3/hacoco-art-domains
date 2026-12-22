@@ -12,8 +12,8 @@ export const advisoryContact = {
 };
 
 export const advisoryLeads = {
-  home: "We advise owners, investors and developers on hotel deals. A director handles your mandate from the first call.",
-  services: "Six kinds of hotel mandate, from a first look at a site to closing a sale.",
+  home: "We advise owners, investors and operators on hotel deals. A director handles your mandate from the first call.",
+  services: "Five ways we help with a hotel deal, whichever side of it you are on.",
   about:
     "We look at a hotel mandate from three sides: who is across the table, how the deal should be structured, and which risks need a senior decision.",
   contact:
@@ -22,11 +22,10 @@ export const advisoryLeads = {
 
 export type AdvisoryServiceSlug =
   | "hotel-acquisitions"
-  | "hotel-sales"
   | "hotel-valuation"
-  | "hotel-development"
-  | "hotel-ma"
-  | "on-ground";
+  | "hotel-leasing"
+  | "hotel-sales"
+  | "hotel-brand-partners";
 
 export const advisoryServiceSummaries: Array<{
   slug: AdvisoryServiceSlug;
@@ -35,33 +34,28 @@ export const advisoryServiceSummaries: Array<{
 }> = [
   {
     slug: "hotel-acquisitions",
-    name: "Hotel acquisitions",
-    lead: "For investors, family offices and operators who want to buy a hotel, or part of one.",
+    name: "Hotel acquisitions and M&A",
+    lead: "For investors, family offices and hotel companies buying a hotel, a stake or a whole company, and for the owners on the other side.",
+  },
+  {
+    slug: "hotel-valuation",
+    name: "Hotel valuations",
+    lead: "For buyers, owners and lenders who need a commercial view of value before they commit.",
+  },
+  {
+    slug: "hotel-leasing",
+    name: "Hotel leasing",
+    lead: "For owners who want to lease out a hotel, and operators who want to take one on.",
   },
   {
     slug: "hotel-sales",
     name: "Hotel sales",
-    lead: "For owners, families, shareholders and lenders considering a full sale, a stake sale or another exit.",
+    lead: "For owners, families and shareholders selling a hotel, and buyers looking at one that is for sale.",
   },
   {
-    slug: "hotel-valuation",
-    name: "Valuation and feasibility",
-    lead: "For owners, buyers, developers and lenders who need a commercial view before they commit.",
-  },
-  {
-    slug: "hotel-development",
-    name: "Hotel development",
-    lead: "For landowners, developers and hotel companies looking at a new build, a conversion or a stalled project.",
-  },
-  {
-    slug: "hotel-ma",
-    name: "Hotel M&A",
-    lead: "For hotel companies, promoters and investors dealing in shares, platforms or portfolios.",
-  },
-  {
-    slug: "on-ground",
-    name: "On-ground support",
-    lead: "For investors, owners and deal teams who need a senior person on site in selected Indian markets.",
+    slug: "hotel-brand-partners",
+    name: "Brand and management partners",
+    lead: "For hotel and land owners who want a brand or an operator, and operators who want more hotels.",
   },
 ];
 
@@ -69,7 +63,7 @@ export const advisoryFaq = {
   buyersAndSellers: {
     question: "Do you act for buyers and sellers?",
     answer:
-      "Yes. We take acquisition mandates from buyers and sale mandates from owners and their authorised advisers.",
+      "Yes. We act for buyers and for sellers, and on leases for owners and for operators. Tell us which side you are on when you write.",
   },
   hotelSize: {
     question: "What size of hotel do you work on?",
@@ -86,15 +80,15 @@ export const advisoryFaq = {
     answer:
       "No. We give a commercial view of value to help you decide and negotiate. If a lender, court or regulator needs a formal valuation, a qualified independent valuer must provide it.",
   },
-  onGroundScope: {
-    question: "What does on-ground support include?",
+  confidentiality: {
+    question: "How do you keep a deal confidential?",
     answer:
-      "Site visits, follow-up with owners and consultants, document tracking and a record of open issues. We agree the exact scope for each mandate.",
+      "We agree with you who hears about it, and in what order. Property details are shared only after an NDA.",
   },
-  newAndExisting: {
-    question: "Do you work on new and existing buildings?",
+  landowners: {
+    question: "I own land, not a hotel. Can you help?",
     answer:
-      "Yes. We look at new builds, conversions, incomplete projects and repositioning, if there is enough reliable information to work from.",
+      "Yes. We can look for a hotel brand or developer to build on it with you, for example through a joint venture or a revenue share.",
   },
 } satisfies Record<string, FaqItem>;
 
@@ -103,10 +97,11 @@ export const advisoryHomeFaq: FaqItem[] = [
   advisoryFaq.hotelSize,
   advisoryFaq.equity,
   advisoryFaq.statutoryValuation,
-  advisoryFaq.onGroundScope,
+  advisoryFaq.landowners,
+  advisoryFaq.confidentiality,
 ];
 
-// Stored with every lead, so keep these values unchanged.
+// Stored with every lead, so add to these values rather than renaming them.
 export const briefRoles = [
   "Owner",
   "Investor or family office",
@@ -118,11 +113,10 @@ export const briefRoles = [
 
 export const briefMandateTypes = [
   "Acquisition",
-  "Sale or disposition",
-  "Greenfield development",
-  "Brownfield acquisition or repositioning",
   "M&A",
   "Valuation or feasibility",
-  "On-ground advisory",
+  "Leasing",
+  "Sale or disposition",
+  "Brand or management partner",
   "Other",
 ];

@@ -905,7 +905,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
     navCtaLabel: "Share a brief",
     hero: {
       eyebrow: "",
-      title: "Buying, selling or building a hotel in India?",
+      title: "Buying, selling or leasing a hotel in India?",
       description: advisoryLeads.home,
       ctas: [{ label: "Share a brief", href: "#brief", variant: "primary" }],
       metrics: [],

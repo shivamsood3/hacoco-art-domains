@@ -31,9 +31,6 @@ type SiteShellProps = {
 export function SiteShell({ path, hasForm = false, darkHeader = false, children }: SiteShellProps) {
   return (
     <>
-      <a className="skip-link" href="#content">
-        Skip to content
-      </a>
       <header className={darkHeader ? "site-header site-header--dark" : "site-header"}>
         <Logo />
         <nav aria-label="Main">

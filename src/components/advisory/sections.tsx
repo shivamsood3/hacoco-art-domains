@@ -2,13 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { type AdvisoryService, advisoryServices } from "@/lib/advisory-content";
-import type { Mandate } from "@/lib/advisory-mandates";
 import type { FaqItem } from "@/lib/site-config";
 
 import twoChairs from "../../../public/images/advisory/contact-two-chairs.jpg";
 import { BriefForm } from "./brief-form";
 
-/** The six services as a bank of lifts, each door part open on its photograph. */
+/** The services as a bank of lifts, each door part open on its photograph. */
 export function ServiceGrid() {
   return (
     <ul className="lift-bank">
@@ -35,28 +34,38 @@ export function ServiceGrid() {
           </Link>
         </li>
       ))}
+      <li className="bank-other">
+        <h2 className="h3">Something else?</h2>
+        <p className="soft">If your hotel deal does not fit one of these, tell us about it.</p>
+        <a className="button" href="#brief">
+          Share a brief
+        </a>
+      </li>
     </ul>
   );
 }
 
-/** Location leads, since names stay confidential. */
-export function MandateList({ items }: { items: Mandate[] }) {
+/** The board in the lobby: each floor, and what we do there for either side. */
+export function Directory() {
   return (
-    <ul className="mandates">
-      {items.map((item) => (
-        <li key={`${item.title}-${item.place}`}>
+    <ol className="directory">
+      {advisoryServices.map((service, index) => (
+        <li key={service.slug}>
+          <span aria-hidden="true" className="directory-floor">
+            {index + 1}
+          </span>
           <h3>
-            {item.place}
-            {item.state ? <span>{item.state}</span> : null}
+            <Link href={`/hotel-advisory/${service.slug}`}>{service.name}</Link>
           </h3>
-          <p>{item.title}</p>
-          <p>
-            {item.role}
-            {item.status ? <span>{item.status}</span> : null}
-          </p>
+          {service.sides.map((side) => (
+            <div key={side.who}>
+              <h4>{side.who}</h4>
+              <p>{side.copy}</p>
+            </div>
+          ))}
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 

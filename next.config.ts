@@ -53,7 +53,26 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/hotel-advisory/hotel-advisory",
-        destination: "/hotel-advisory/on-ground",
+        destination: "/hotel-advisory",
+        permanent: true,
+      },
+      // Services that were merged or dropped in December 2026.
+      {
+        source: "/hotel-advisory/hotel-ma",
+        has: advisoryHost,
+        destination: "/hotel-advisory/hotel-acquisitions",
+        permanent: true,
+      },
+      {
+        source: "/hotel-advisory/hotel-development",
+        has: advisoryHost,
+        destination: "/hotel-advisory/hotel-brand-partners",
+        permanent: true,
+      },
+      {
+        source: "/hotel-advisory/on-ground",
+        has: advisoryHost,
+        destination: "/hotel-advisory",
         permanent: true,
       },
       { source: "/team", has: advisoryHost, destination: "/about", permanent: true },

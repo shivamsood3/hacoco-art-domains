@@ -59,6 +59,10 @@ export default function AdvisoryRootLayout({
     <html lang="en-IN" className={montserrat.variable}>
       <body>
         <AnalyticsProvider />
+        {/* Kept outside the pages: Next.js focuses the first link of a new page. */}
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

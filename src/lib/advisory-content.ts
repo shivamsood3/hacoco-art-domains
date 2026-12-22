@@ -1,9 +1,8 @@
 import type { StaticImageData } from "next/image";
 
 import acquisitionsImage from "../../public/images/advisory/acquisitions-lit-rooms.jpg";
-import developmentImage from "../../public/images/advisory/development-unfinished-hillside.jpg";
-import maImage from "../../public/images/advisory/ma-hotel-sign.jpg";
-import onGroundImage from "../../public/images/advisory/on-ground-site-walk.jpg";
+import leasingImage from "../../public/images/advisory/leasing-empty-pool.jpg";
+import partnersImage from "../../public/images/advisory/ma-hotel-sign.jpg";
 import salesImage from "../../public/images/advisory/sales-hotel-papers.jpg";
 import abhiroopImage from "../../public/images/advisory/team/abhiroop-bhattacharjee.jpg";
 import narinderImage from "../../public/images/advisory/team/narinder-k-sood.jpg";
@@ -25,6 +24,8 @@ export type AdvisoryService = {
   question: string;
   answer: string;
   image: { src: StaticImageData; alt: string; position: string };
+  /** What we do for each side of the deal. */
+  sides: Array<{ who: string; copy: string }>;
   whatWeDo: string[];
   whatWeCheck: string[];
   whatYouGet: string[];
@@ -37,8 +38,8 @@ type ServiceDetail = Omit<AdvisoryService, "slug" | "name" | "lead">;
 
 const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
   "hotel-acquisitions": {
-    seoTitle: "Hotel Acquisition Advisory",
-    heading: "Buy a hotel in India",
+    seoTitle: "Hotel Acquisition and M&A Advisory",
+    heading: "Buy a hotel, or a hotel company",
     question: "How many rooms can you still sell during the refurbishment?",
     answer:
       "Most purchases come with works. Every room closed for refurbishment earns nothing while wages and interest carry on. A sound offer price allows for that gap, so we look at the phasing before we look at the asking price.",
@@ -47,18 +48,28 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       alt: "Hotel at night with some rooms lit and others dark",
       position: "62% 50%",
     },
+    sides: [
+      {
+        who: "Buying",
+        copy: "We look for hotels on and off the market, check them and build the case for your offer.",
+      },
+      {
+        who: "Selling a stake or a company",
+        copy: "We agree what is in the deal, approach buyers in confidence and compare their terms.",
+      },
+    ],
     whatWeDo: [
       "Set the brief: market, budget, size and hold period.",
-      "Look for hotels on and off the market.",
-      "Screen the hotel, the property and the seller.",
-      "Build the case for the price you offer.",
+      "Look for hotels and hotel companies on and off the market.",
+      "Screen the hotel, the property and the other side.",
+      "Compare an asset sale with a share sale.",
       "Coordinate legal, technical, tax and hospitality advisers.",
     ],
     whatWeCheck: [
       "Past trading and how steady it is.",
-      "Room mix, average rate, occupancy and season.",
-      "Operator, franchise, lease and management terms.",
       "Title, approvals, licences, building condition and works needed.",
+      "Operator, franchise, lease and management terms.",
+      "Shareholding, debt and other liabilities in a company deal.",
       "Competing supply and who would buy it from you later.",
     ],
     whatYouGet: [
@@ -70,42 +81,8 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
     faq: [advisoryFaq.buyersAndSellers, advisoryFaq.hotelSize],
     mandateType: "Acquisition",
   },
-  "hotel-sales": {
-    seoTitle: "Hotel Sale Advisory",
-    heading: "Sell a hotel in India",
-    question: "What will a buyer ask for before the first site visit?",
-    answer:
-      "Usually three years of accounts, the title position, the licences and any operator agreement. Gaps in those papers slow a sale and give buyers a reason to cut the price. We find the gaps before a buyer does.",
-    image: {
-      src: salesImage,
-      alt: "Hand going through a spread of printed papers on a dark table",
-      position: "38% 50%",
-    },
-    whatWeDo: [
-      "Check whether the hotel is ready to sell.",
-      "Agree who should hear about it, and in what order.",
-      "Prepare the sale note and the document list.",
-      "Compare bids on certainty and timing as well as price.",
-      "Support negotiation through to closing.",
-    ],
-    whatWeCheck: [
-      "Ownership and who has authority to sell.",
-      "Trading history, budgets and pending works.",
-      "Licences, staff and supplier obligations.",
-      "Operator, franchise, lease and brand agreements.",
-      "Whether each buyer has the funds and can close.",
-    ],
-    whatYouGet: [
-      "A sale file a serious buyer can work from.",
-      "Fewer casual enquiries.",
-      "Control over who knows the hotel is for sale.",
-    ],
-    firstCall: "Market, key count, ownership structure and preferred timing.",
-    faq: [advisoryFaq.buyersAndSellers],
-    mandateType: "Sale or disposition",
-  },
   "hotel-valuation": {
-    seoTitle: "Hotel Valuation and Feasibility",
+    seoTitle: "Hotel Valuation Advisory",
     heading: "Know what a hotel is worth to you",
     question: "Two hotels charge the same room rate. Why is one worth more?",
     answer:
@@ -115,6 +92,16 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
       alt: "Two hotel buildings side by side, one stone and one with white arches",
       position: "50% 50%",
     },
+    sides: [
+      {
+        who: "Before you buy",
+        copy: "We work out what the hotel earns, what it needs spent on it and what that makes it worth to you.",
+      },
+      {
+        who: "Before you sell",
+        copy: "We give you a price range you can explain to a buyer, with the low case shown.",
+      },
+    ],
     whatWeDo: [
       "Review revenue, occupancy, rate and margin assumptions.",
       "Compare income, comparable-sale and replacement-cost approaches.",
@@ -138,107 +125,137 @@ const details: Record<AdvisoryServiceSlug, ServiceDetail> = {
     faq: [advisoryFaq.statutoryValuation],
     mandateType: "Valuation or feasibility",
   },
-  "hotel-development": {
-    seoTitle: "Hotel Development Advisory",
-    heading: "Build, convert or finish a hotel",
-    question: "Is the half-built hotel cheaper to finish than a new one is to start?",
+  "hotel-leasing": {
+    seoTitle: "Hotel Leasing Advisory",
+    heading: "Lease a hotel, or lease yours out",
+    question: "Who pays the rent when the hotel is empty?",
     answer:
-      "Sometimes. A standing structure can save time, but it also fixes the column grid, floor heights and service routes. If those do not suit a hotel, the saving goes into changing them. We test that before you commit to the site.",
+      "That depends on how the lease is written. With a fixed rent, the operator carries the quiet months. With a share of revenue, the owner feels them too. Many leases mix the two, so we test the rent against a poor season as well as a good one.",
     image: {
-      src: developmentImage,
-      alt: "Unfinished concrete building on a forested hillside",
-      position: "50% 60%",
+      src: leasingImage,
+      alt: "Empty loungers beside a hotel pool",
+      position: "50% 55%",
     },
+    sides: [
+      {
+        who: "Leasing out your hotel",
+        copy: "We look for operators who suit the property and compare the rent and terms they offer.",
+      },
+      {
+        who: "Taking a hotel on lease",
+        copy: "We look for hotels that fit your brief, check them and negotiate the terms.",
+      },
+    ],
     whatWeDo: [
-      "Test the concept against demand in the market.",
-      "Screen land and existing buildings.",
-      "Review budget, phasing and funding need.",
-      "Compare operator, brand and partnership routes.",
-      "Keep the risk list and the order of work.",
+      "Set the brief with the owner or the operator.",
+      "Look for a match and check it before you meet.",
+      "Compare fixed rent, revenue share and a mix of the two.",
+      "Agree who pays for repairs, equipment and refurbishment.",
+      "Support the talks until the terms are agreed.",
     ],
     whatWeCheck: [
-      "Title, access, zoning, permitted use and approvals.",
-      "Condition of any existing structure.",
-      "Build cost, contingency and programme.",
-      "Demand, competing supply and season.",
-      "Exit and stabilised trading cases.",
+      "Title, licences and the owner's right to lease.",
+      "Condition of the building and equipment.",
+      "Past trading, season and local demand.",
+      "The operator's record and ability to pay.",
+      "Deposit, lock-in, renewal and exit terms.",
     ],
     whatYouGet: [
-      "A feasibility note and project brief.",
-      "A plain statement of what could go wrong.",
-      "A better starting point for talks with operators and partners.",
+      "Offers set out side by side.",
+      "A rent tested against good and poor months.",
+      "A clear list of who is responsible for what.",
     ],
-    firstCall: "Site location, land status, approvals and target opening date.",
-    faq: [advisoryFaq.newAndExisting, advisoryFaq.hotelSize],
-    mandateType: "Greenfield development",
+    firstCall: "Location, key count, whether you own or operate, and when the hotel is available or needed.",
+    faq: [advisoryFaq.buyersAndSellers, advisoryFaq.confidentiality],
+    mandateType: "Leasing",
   },
-  "hotel-ma": {
-    seoTitle: "Hotel M&A Advisory",
-    heading: "Buy, sell or merge a hotel company",
-    question: "When a hotel changes hands, which operator agreements come with it?",
+  "hotel-sales": {
+    seoTitle: "Hotel Sale Advisory",
+    heading: "Sell a hotel in India",
+    question: "What will a buyer ask for before the first site visit?",
     answer:
-      "It depends on what is being sold. In a share sale the company usually keeps its contracts, though many have change-of-control clauses. In an asset sale they often have to be transferred or signed again. That one point can change the price, so we settle it early, with your lawyers.",
+      "Usually three years of accounts, the title position, the licences and any operator agreement. Gaps in those papers slow a sale and give buyers a reason to cut the price. We find the gaps before a buyer does.",
     image: {
-      src: maImage,
+      src: salesImage,
+      alt: "Hand going through a spread of printed papers on a dark table",
+      position: "38% 50%",
+    },
+    sides: [
+      {
+        who: "Selling",
+        copy: "We prepare the papers, agree who hears about it and compare offers on certainty as well as price.",
+      },
+      {
+        who: "Buying",
+        copy: "We check the papers and the asking price, and negotiate for you.",
+      },
+    ],
+    whatWeDo: [
+      "Check whether the hotel is ready to sell.",
+      "Agree who should hear about it, and in what order.",
+      "Prepare the sale note and the document list.",
+      "Compare bids on certainty and timing as well as price.",
+      "Support negotiation through to closing.",
+    ],
+    whatWeCheck: [
+      "Ownership and who has authority to sell.",
+      "Trading history, budgets and pending works.",
+      "Licences, staff and supplier obligations.",
+      "Operator, franchise, lease and brand agreements.",
+      "Whether each buyer has the funds and can close.",
+    ],
+    whatYouGet: [
+      "A sale file a serious buyer can work from.",
+      "Fewer casual enquiries.",
+      "Control over who knows the hotel is for sale.",
+    ],
+    firstCall: "Market, key count, ownership structure and preferred timing.",
+    faq: [advisoryFaq.buyersAndSellers],
+    mandateType: "Sale or disposition",
+  },
+  "hotel-brand-partners": {
+    seoTitle: "Hotel Brand and Management Partners",
+    heading: "Find the right brand or operator",
+    question: "Whose name should be on the building?",
+    answer:
+      "A brand can bring bookings and set standards. It also brings fees, a long contract and a say in how the hotel is run. For some owners a smaller operator suits better. We compare the routes with you before you commit to one.",
+    image: {
+      src: partnersImage,
       alt: "Hotel tower with the word HOTEL in large letters down its side",
       position: "30% 62%",
     },
+    sides: [
+      {
+        who: "Hotel and land owners",
+        copy: "We work out which brands and operators suit your property, set up the meetings and compare what they offer.",
+      },
+      {
+        who: "Brands and operators",
+        copy: "We look for owners in the places you want to grow, and check each hotel against your brief before you meet.",
+      },
+    ],
     whatWeDo: [
-      "Define exactly what is in the deal.",
-      "Identify and approach buyers or partners in confidence.",
-      "Organise information by company, portfolio and hotel.",
-      "Compare structures and how each affects value.",
-      "Track diligence, negotiation and closing steps.",
+      "Set the brief and the kind of partner you want.",
+      "Prepare a confidential profile of the hotel or land.",
+      "Compare management, franchise and joint venture routes.",
+      "Set up meetings that you approve first.",
+      "Support the talks until the term sheet is agreed.",
     ],
     whatWeCheck: [
-      "Shareholding, authority, debt and contingent liabilities.",
-      "Brand, franchise, management and lease contracts.",
-      "Portfolio trading, pipeline and works due.",
-      "Tax, legal, employment and licence matters.",
-      "What has to keep running after closing.",
+      "Title, land use, access and approvals.",
+      "Condition of the building, or what the land could support.",
+      "Brand fees, contract length and exit terms.",
+      "What the brand asks you to spend on the property.",
+      "How ready each side is to sign.",
     ],
     whatYouGet: [
-      "A clear deal perimeter.",
-      "A commercial case that ties strategy to value.",
-      "One process for all advisers and parties.",
+      "A shortlist of partners that suit the property.",
+      "A profile a development team can assess.",
+      "Offers compared side by side.",
     ],
-    firstCall: "What is in the deal, the ownership structure and the decision date.",
-    faq: [advisoryFaq.buyersAndSellers],
-    mandateType: "M&A",
-  },
-  "on-ground": {
-    seoTitle: "On-Ground Hotel Support",
-    heading: "Someone at the property when you cannot be",
-    question: "Who has walked the site this month?",
-    answer:
-      "Reports age quickly. An approach road closes, a neighbour starts building, a promised repair does not happen. We visit, write down what we saw and chase what is still open.",
-    image: {
-      src: onGroundImage,
-      alt: "Man walking a property with printed plans in his hands",
-      position: "70% 62%",
-    },
-    whatWeDo: [
-      "Plan site visits and record what we find.",
-      "Coordinate with owners, operators and consultants.",
-      "Follow up documents and approvals.",
-      "Keep the timeline, issue list and decision log.",
-      "Help with handover before and after closing.",
-    ],
-    whatWeCheck: [
-      "Access, surroundings and local demand.",
-      "Which documents exist and what is pending.",
-      "Anything that needs a technical specialist.",
-      "Who can decide, and how quickly they respond.",
-      "Local limits on timing, access and works.",
-    ],
-    whatYouGet: [
-      "Fewer gaps between the paperwork and the property.",
-      "A dated record of who is doing what.",
-      "Early warning when something could change the deal.",
-    ],
-    firstCall: "Location, stage of the project and the issue that needs a visit.",
-    faq: [advisoryFaq.onGroundScope],
-    mandateType: "On-ground advisory",
+    firstCall: "Location, key count or land area, and what you want from a partner.",
+    faq: [advisoryFaq.landowners, advisoryFaq.confidentiality],
+    mandateType: "Brand or management partner",
   },
 };
 
@@ -267,7 +284,7 @@ export const directors: Director[] = [
     image: abhiroopImage,
     summary: "Structures the transaction and runs the process.",
     biography:
-      "Abhiroop structures the transaction and runs the process, across purchases, sales, development projects and company deals.",
+      "Abhiroop structures the transaction and runs the process, across purchases, sales, leases and company deals.",
   },
   {
     name: "Shivam Sood",

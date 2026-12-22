@@ -3,15 +3,14 @@ import Link from "next/link";
 
 import {
   BriefSection,
+  Directory,
   FaqSection,
-  MandateList,
 } from "@/components/advisory/sections";
 import { LiftRide } from "@/components/advisory/lift-ride";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { SeoStructuredData } from "@/components/seo-structured-data";
 import { advisoryServices, directors, mandateSteps } from "@/lib/advisory-content";
 import { advisoryContact, advisoryHomeFaq, advisoryLeads } from "@/lib/advisory-facts";
-import { mandates } from "@/lib/advisory-mandates";
 import { advisoryMetadata, advisorySite } from "@/lib/advisory-metadata";
 
 import hero from "../../../../public/images/advisory/lobby-green-marble.jpg";
@@ -37,7 +36,7 @@ export default function AdvisoryHomePage() {
         }))}
         lobby={{ src: hero, position: "50% 60%" }}
       >
-        <h1>Buying, selling or building a hotel in India?</h1>
+        <h1>Buying, selling or leasing a hotel in India?</h1>
         <p className="lead">{advisoryLeads.home}</p>
         <div className="actions">
           <a className="button" href="#brief">
@@ -50,13 +49,12 @@ export default function AdvisoryHomePage() {
       </LiftRide>
 
       <section>
-        <div className="mandates-intro">
-          <h2>Mandates</h2>
-          <p className="soft">
-            Some of the hotel and land mandates we have worked on. Names stay confidential.
-          </p>
-        </div>
-        <MandateList items={mandates} />
+        <h2>Whichever side you are on</h2>
+        <Directory />
+        <p className="soft worked-on">
+          Mandates we have worked on include a 135-key hotel in Rajasthan, land in Mussoorie, and
+          hotels in Wayanad and Coorg. Names stay confidential.
+        </p>
       </section>
 
       <section className="mist">
