@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import {
   BriefSection,
   FaqSection,
+  FloorPanel,
   MandateList,
   RuledList,
 } from "@/components/advisory/sections";
@@ -50,15 +51,20 @@ export default async function ServicePage({ params }: PageProps) {
         <h1>{service.heading}</h1>
         <p className="lead">{service.lead}</p>
       </section>
-      <Image
-        alt={service.image.alt}
-        className="wide-image"
-        priority
-        quality={65}
-        sizes="(max-width: 800px) 165vw, 100vw"
-        src={service.image.src}
-        style={{ objectPosition: service.image.position }}
-      />
+      <FloorPanel current={service.slug} />
+      <div className="arrival" key={service.slug}>
+        <Image
+          alt={service.image.alt}
+          className="wide-image"
+          priority
+          quality={65}
+          sizes="(max-width: 800px) 165vw, 100vw"
+          src={service.image.src}
+          style={{ objectPosition: service.image.position }}
+        />
+        <span aria-hidden="true" className="door" />
+        <span aria-hidden="true" className="door door--right" />
+      </div>
 
       <section className="pair question">
         <h2>{service.question}</h2>

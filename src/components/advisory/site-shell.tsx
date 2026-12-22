@@ -1,13 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { photographNote } from "@/lib/advisory-content";
 import { advisoryContact } from "@/lib/advisory-facts";
 import { advisorySite } from "@/lib/advisory-metadata";
 
+import logo from "../../../public/images/advisory/hacoco-logo.png";
+
 function Logo() {
   return (
     <Link className="logo" href="/">
-      Hacoco <span>Advisory</span>
+      <Image alt="" height={40} src={logo} width={40} />
+      <span>
+        <b>Hacoco</b> Advisory
+      </span>
     </Link>
   );
 }
@@ -17,16 +23,18 @@ type SiteShellProps = {
   path?: string;
   /** Pages with their own form keep "Share a brief" on the page. */
   hasForm?: boolean;
+  /** Home opens on a dark wall, so its header is dark too. */
+  darkHeader?: boolean;
   children: React.ReactNode;
 };
 
-export function SiteShell({ path, hasForm = false, children }: SiteShellProps) {
+export function SiteShell({ path, hasForm = false, darkHeader = false, children }: SiteShellProps) {
   return (
     <>
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className={darkHeader ? "site-header site-header--dark" : "site-header"}>
         <Logo />
         <nav aria-label="Main">
           {advisorySite.navigation.map((item) => (

@@ -17,7 +17,7 @@ export default function ServicesPage() {
         <p className="lead">{advisoryLeads.services}</p>
       </section>
       <section className="services-index">
-        <ServiceGrid leadWith="name" />
+        <ServiceGrid />
       </section>
       <BriefSection />
     </SiteShell>

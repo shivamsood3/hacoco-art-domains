@@ -5,11 +5,11 @@ import {
   BriefSection,
   FaqSection,
   MandateList,
-  ServiceGrid,
 } from "@/components/advisory/sections";
+import { LiftRide } from "@/components/advisory/lift-ride";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { SeoStructuredData } from "@/components/seo-structured-data";
-import { directors, mandateSteps, photographNote } from "@/lib/advisory-content";
+import { advisoryServices, directors, mandateSteps, photographNote } from "@/lib/advisory-content";
 import { advisoryContact, advisoryHomeFaq, advisoryLeads } from "@/lib/advisory-facts";
 import { mandates } from "@/lib/advisory-mandates";
 import { advisoryMetadata, advisorySite } from "@/lib/advisory-metadata";
@@ -25,42 +25,34 @@ export const metadata = advisoryMetadata({
 
 export default function AdvisoryHomePage() {
   return (
-    <SiteShell hasForm path="/">
+    <SiteShell darkHeader hasForm path="/">
       <SeoStructuredData site={advisorySite} />
 
-      <section className="hero">
+      <LiftRide
+        floors={advisoryServices.map(({ slug, name, question, image }) => ({
+          slug,
+          name,
+          question,
+          image: { src: image.src, position: image.position },
+        }))}
+        lobby={{ src: hero, position: "50% 50%" }}
+      >
         <h1>Buying, selling or building a hotel in India?</h1>
-        <div>
-          <p className="lead">{advisoryLeads.home}</p>
-          <div className="actions">
-            <a className="button" href="#brief">
-              Share a brief
-            </a>
-            <a className="tap" href={`tel:${advisoryContact.phone}`}>
-              Call {advisoryContact.phoneDisplay}
-            </a>
-          </div>
+        <p className="lead">{advisoryLeads.home}</p>
+        <div className="actions">
+          <a className="button" href="#brief">
+            Share a brief
+          </a>
+          <a className="tap" href={`tel:${advisoryContact.phone}`}>
+            Call {advisoryContact.phoneDisplay}
+          </a>
         </div>
-      </section>
-      <Image
-        alt="Tiled roofs and an arched gallery around the courtyard of a Chettinad house"
-        className="wide-image"
-        priority
-        quality={65}
-        sizes="(max-width: 800px) 165vw, 100vw"
-        src={hero}
-        style={{ objectPosition: "50% 48%" }}
-      />
-      <p className="caption">
-        Courtyard house in Kanadukathan, Tamil Nadu. {photographNote}
-      </p>
+        <p className="ride-caption">
+          Courtyard house in Kanadukathan, Tamil Nadu. {photographNote}
+        </p>
+      </LiftRide>
 
-      <section>
-        <h2 className="intro">The questions we start with</h2>
-        <ServiceGrid leadWith="question" />
-      </section>
-
-      <section className="split follows">
+      <section className="key-board">
         <div>
           <h2>Mandates</h2>
           <p className="soft">

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/icons/hacoco-advisory-96.png", type: "image/png", sizes: "96x96" }],
     shortcut: "/icons/hacoco-advisory-96.png",
-    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+    apple: [{ url: "/images/advisory/hacoco-logo.png", type: "image/png", sizes: "192x192" }],
   },
   robots: {
     index: true,

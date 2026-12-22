@@ -8,10 +8,7 @@ import type { FaqItem } from "@/lib/site-config";
 import verandah from "../../../public/images/advisory/contact-verandah.jpg";
 import { BriefForm } from "./brief-form";
 
-/** Six services. Home leads with the question, the index leads with the name. */
-export function ServiceGrid({ leadWith }: { leadWith: "question" | "name" }) {
-  const Heading = leadWith === "question" ? "h3" : "h2";
-
+export function ServiceGrid() {
   return (
     <div className="service-grid">
       {advisoryServices.map((service, index) => {
@@ -25,17 +22,8 @@ export function ServiceGrid({ leadWith }: { leadWith: "question" | "name" }) {
               src={service.image.src}
               style={{ objectPosition: service.image.position }}
             />
-            {leadWith === "question" ? (
-              <>
-                <Heading className="h3">{service.question}</Heading>
-                <p className="service-name">{service.name}</p>
-              </>
-            ) : (
-              <>
-                <Heading className="h3">{service.name}</Heading>
-                <p className="soft">{service.question}</p>
-              </>
-            )}
+            <h2 className="h3">{service.name}</h2>
+            <p className="soft">{service.question}</p>
           </Link>
         );
       })}
@@ -43,20 +31,40 @@ export function ServiceGrid({ leadWith }: { leadWith: "question" | "name" }) {
   );
 }
 
+/** Shown as key tags on a hotel key rail. */
 export function MandateList({ items }: { items: Mandate[] }) {
   return (
-    <ul className="ruled mandates">
+    <ul className="keys">
       {items.map((item) => (
         <li key={`${item.title}-${item.place}`}>
-          <div>
-            <h3>{item.title}</h3>
-            {item.status ? <small>{item.status}</small> : null}
-          </div>
+          <h3>{item.title}</h3>
+          {item.status ? <small>{item.status}</small> : null}
           <p>{item.place}</p>
           <p>{item.role}</p>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The lift panel at the top of a service page, with one button per service. */
+export function FloorPanel({ current }: { current: string }) {
+  return (
+    <nav aria-label="Lift floors" className="floor-panel">
+      <Link aria-label="G, Lobby" href="/">
+        G
+      </Link>
+      {advisoryServices.map(({ slug, name }, index) => (
+        <Link
+          aria-current={slug === current ? "page" : undefined}
+          aria-label={`${index + 1}, ${name}`}
+          href={`/hotel-advisory/${slug}`}
+          key={slug}
+        >
+          {index + 1}
+        </Link>
+      ))}
+    </nav>
   );
 }
 
