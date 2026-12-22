@@ -1,4 +1,4 @@
-# Hacoco Capital preview image credits
+# Hacoco Capital image credits
 
 Files are in `public/images/capital/`. All are free Unsplash photos (not Unsplash+), downloaded on 22 December 2026 under the Unsplash License, which covers commercial use and does not promise property or model releases.
 
@@ -10,10 +10,14 @@ Files are in `public/images/capital/`. All are free Unsplash photos (not Unsplas
 | income-offices.jpg | Richard Khuptong | https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-next-to-tall-buildings-AyDBVDjnZ5Y |
 | private-house.jpg | Elite prop | https://unsplash.com/photos/a-car-is-parked-in-front-of-a-house-hmlP-v0vJ5o |
 | redevelopment-villa.jpg | Gennifer Miller | https://unsplash.com/photos/white-wooden-house-near-green-grass-field-during-daytime-Mb_r0CIDFh8 |
-| closed-gate.jpg | Keith Hardy | https://unsplash.com/photos/brown-metal-fence-near-green-trees-during-daytime-UR6DHvW_6eY |
 | library-table.jpg | Fatih Beki | https://unsplash.com/photos/conference-table-in-library-with-bookshelves-8yCw47vChI0 |
 | signing.jpg | Masjid MABA | https://unsplash.com/photos/a-hand-holding-a-pen-fTRZAC-uri4 |
+| office-tower.jpg | Declan Sun | https://unsplash.com/photos/a-very-tall-building-with-lots-of-windows-kpJQrcohgxk |
+| house-gate.jpg | Nenyasha Manzvera | https://unsplash.com/photos/a-gated-driveway-with-a-house-in-the-background-pTkARwGPMLg |
+| delhi-skyline.jpg | Zoshua Colah | https://unsplash.com/photos/delhi-skyline-with-lotus-temple-GvTSzjFsANc |
+| fountain-pen.jpg | Aaron Burden | https://unsplash.com/photos/fountain-pen-on-black-lined-paper-y02jEX_B0O0 |
+| front-door.jpg | Jonah Townsley | https://unsplash.com/photos/elegant-house-entrance-with-wooden-door-columns-and-stone-lions-CCE3LxniXCA |
 
-Fonts: Montserrat and Mrs Saint Delafield, both under the SIL Open Font License. Licences are in `src/app/fonts/`.
+Font: Montserrat, under the SIL Open Font License.
 
 `mansion-front.jpg` was edited: the building name above the door was cleared.

@@ -1,8 +1,8 @@
 import { advisoryServiceSummaries } from "@/lib/advisory-facts";
 import { headers } from "next/headers";
 
-import { capitalInsights, transactionStrategies } from "@/lib/capital-content";
-import { hospitalityServices } from "@/lib/hospitality-content";
+import { capitalInsights } from "@/lib/capital-content";
+import { deals } from "@/lib/capital-pages";
 import { investorBlogPosts, investorInsightsBasePath } from "@/lib/blog";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import {
@@ -17,7 +17,8 @@ export async function GET() {
   const headerStore = await headers();
   const site = getSiteConfigFromHeaders(headerStore);
   const baseUrl = `https://${site.primaryDomain}`;
-  const paths = ["", "/about", "/contact", "/privacy", "/terms"];
+  const contactPath = site.slug === "capital" ? "/private-desk" : "/contact";
+  const paths = ["", "/about", contactPath, "/privacy", "/terms"];
 
   if (site.slug === "investor") {
     paths.push(
@@ -39,12 +40,10 @@ export async function GET() {
       "/capital",
       "/transactions",
       "/hospitality",
-      "/private-desk",
       "/disclaimer",
       "/strategies",
       "/insights",
-      ...transactionStrategies.map((strategy) => `/strategies/${strategy.slug}`),
-      ...hospitalityServices.map((service) => `/hospitality/${service.slug}`),
+      ...deals.map((deal) => `/strategies/${deal.slug}`),
       ...capitalInsights.map((insight) => `/insights/${insight.slug}`),
     );
   }

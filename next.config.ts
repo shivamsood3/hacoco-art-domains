@@ -13,9 +13,29 @@ const advisoryHost = [
   },
 ];
 
-// Paths on that domain that are files or shared handlers rather than pages.
+// hacococapital.com works the same way, from src/app/(capital).
+const capitalHost = [
+  {
+    type: "host" as const,
+    value:
+      "(?:(?:www\\.)?hacococapital\\.(?:com|local|localhost)|hacoco-art-domains-git-capital-.+\\.vercel\\.app)",
+  },
+];
+
+// Hotel work moved to Hacoco Advisory in December 2026.
+const hotelPages = {
+  "hotel-acquisitions": "/hotel-advisory/hotel-acquisitions",
+  "hotel-sales": "/hotel-advisory/hotel-sales",
+  "hotel-development": "/hotel-advisory/hotel-brand-partners",
+  "hotel-ma": "/hotel-advisory/hotel-acquisitions",
+  "hotel-valuation": "/hotel-advisory/hotel-valuation",
+  "hotel-advisory": "/hotel-advisory",
+};
+
+// Paths on those domains that are files or shared handlers rather than pages.
 const sharedPaths = [
   "advisory-site", // already rewritten: beforeFiles rules run in sequence
+  "capital-site",
   "_next/",
   "_vercel/",
   "api/",
@@ -76,6 +96,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/team", has: advisoryHost, destination: "/about", permanent: true },
+      { source: "/contact", has: capitalHost, destination: "/private-desk", permanent: true },
+      { source: "/blog/:path*", has: capitalHost, destination: "/insights", permanent: true },
+      ...Object.entries(hotelPages).map(([slug, page]) => ({
+        source: `/hospitality/${slug}`,
+        has: capitalHost,
+        destination: `https://hacocoadvisory.com${page}`,
+        permanent: true,
+      })),
+      { source: "/og-hacococapital.png", destination: "/images/capital/og.jpg", permanent: true },
+      { source: "/capital-site/:path*", destination: "/:path*", permanent: true },
       { source: "/advisory-site/:path*", destination: "/:path*", permanent: true },
     ];
   },
@@ -87,6 +117,12 @@ const nextConfig: NextConfig = {
           source: `/:path((?!${sharedPaths}).*)`,
           has: advisoryHost,
           destination: "/advisory-site/:path",
+        },
+        { source: "/", has: capitalHost, destination: "/capital-site" },
+        {
+          source: `/:path((?!${sharedPaths}).*)`,
+          has: capitalHost,
+          destination: "/capital-site/:path",
         },
       ],
       afterFiles: [],

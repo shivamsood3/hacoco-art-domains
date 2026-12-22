@@ -1,6 +1,6 @@
 import { advisoryContact, advisoryServiceSummaries } from "@/lib/advisory-facts";
 import type { SiteConfig } from "@/lib/site-config";
-import { hospitalityServices } from "@/lib/hospitality-content";
+import { capitalQuestions, deals } from "@/lib/capital-pages";
 
 type JsonLdValue = Record<string, unknown>;
 
@@ -39,7 +39,7 @@ export function SeoStructuredData({ site }: { site: SiteConfig }) {
               ? "private real estate mandates"
               : "property acquisition enquiries",
         email: site.footer.email,
-        url: `${baseUrl}/contact`,
+        url: `${baseUrl}${site.slug === "capital" ? "/private-desk" : "/contact"}`,
         availableLanguage: ["English"],
       },
       areaServed: buildAreaServed(site),
@@ -86,11 +86,13 @@ export function SeoStructuredData({ site }: { site: SiteConfig }) {
     },
   ];
 
-  if (site.sections.faq) {
+  const questions = site.slug === "capital" ? capitalQuestions : site.sections.faq?.items;
+
+  if (questions) {
     graph.push({
       "@type": "FAQPage",
       "@id": `${baseUrl}/#faq`,
-      mainEntity: site.sections.faq.items.map((item) => ({
+      mainEntity: questions.map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: {
@@ -165,7 +167,7 @@ function buildServiceSchema(
     name: site.brand.name,
     serviceType:
       site.slug === "capital"
-        ? "Private real estate, hotel and hospitality transaction advisory"
+        ? "Private real estate transaction advisory"
         : site.slug === "advisory"
         ? "Hotel advisory"
         : site.slug === "investor"
@@ -191,26 +193,27 @@ function buildServiceSchema(
 }
 
 function buildRealEstateOfferCatalog(site: SiteConfig): JsonLdValue {
-  const configuredItems =
+  const items =
     site.slug === "investor"
-      ? site.sections.acquisitionFocus?.items
-      : site.sections.themes?.items;
+      ? (site.sections.acquisitionFocus?.items ?? [])
+      : site.slug === "capital"
+        ? deals.map((deal) => ({
+            title: deal.name,
+            copy: deal.lead,
+            href: `/strategies/${deal.slug}`,
+          }))
+        : (site.sections.themes?.items ?? []);
 
-  const items = configuredItems ?? [];
-
-  const hospitalityItems =
-    site.slug === "capital" || site.slug === "advisory"
-      ? (site.slug === "advisory"
-          ? advisoryServiceSummaries.map(({ slug, name, lead }) => ({ slug, title: name, summary: lead }))
-          : hospitalityServices
-        ).map((service) => ({
+  const hotelItems =
+    site.slug === "advisory"
+      ? advisoryServiceSummaries.map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: service.title,
-            description: service.summary,
+            name: service.name,
+            description: service.lead,
             url: new URL(
-              `${site.slug === "advisory" ? "/hotel-advisory" : "/hospitality"}/${service.slug}`,
+              `/hotel-advisory/${service.slug}`,
               `https://${site.primaryDomain}/`,
             ).toString(),
           },
@@ -237,7 +240,7 @@ function buildRealEstateOfferCatalog(site: SiteConfig): JsonLdValue {
             : {}),
         },
       })),
-      ...hospitalityItems,
+      ...hotelItems,
     ],
   };
 }

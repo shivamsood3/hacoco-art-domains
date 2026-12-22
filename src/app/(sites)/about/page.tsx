@@ -3,18 +3,11 @@ import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 
-import { CapitalFooter, CapitalHeader } from "@/components/capital-site";
 import {
   CommodityFooter,
   CommodityNavbar,
 } from "@/components/commodity-site-renderer";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import {
-  howCapitalWorks,
-  leadership,
-  transactionStrategies,
-  underwritingPillars,
-} from "@/lib/capital-content";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import { hacocoTeam } from "@/lib/team-content";
 
@@ -25,9 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `About Us | ${site.brand.name}`,
     description:
-      site.slug === "capital"
-        ? "About Hacoco Capital, the private real estate transaction and capital advisory arm of Hacoco."
-        : site.slug === "investor"
+      site.slug === "investor"
         ? "About Hacoco, a private real estate investment and acquisition desk sourcing residential, land and investment opportunities."
         : site.vertical === "real-estate"
         ? "About Hacoco Advisory, a director-led hotel advisory practice for acquisitions, development, M&A, valuation and on-ground execution."
@@ -42,235 +33,6 @@ export default async function AboutPage() {
   const headerStore = await headers();
   const site = getSiteConfigFromHeaders(headerStore);
   const isInvestor = site.slug === "investor";
-
-  if (site.slug === "capital") {
-    return (
-      <main className="capital-site capital-inner">
-        <div className="capital-shell">
-          <CapitalHeader activePath="/about" site={site} />
-
-          <section className="capital-page-hero">
-            <p className="capital-eyebrow">About Hacoco Capital</p>
-            <h1>The private transaction and capital advisory arm of Hacoco.</h1>
-            <p>
-              Hacoco Capital works selectively with investors, owners, developers and family offices on large or complex real estate mandates.
-            </p>
-          </section>
-
-          <section className="capital-section capital-split">
-            <div>
-              <p className="capital-eyebrow">Positioning</p>
-              <h2>We sit between serious capital and serious opportunity.</h2>
-            </div>
-            <div className="capital-copy-stack">
-              <p>
-                Hacoco Capital exists because large private real estate transactions rarely progress through exposure alone. They need origination, underwriting, preparation, counterparty access and execution discipline.
-              </p>
-              <p>
-                The desk supports private acquisitions, income assets, land, development, redevelopment, special situations and discreet sell-side conversations. The work is practical: mandate framing, opportunity assessment, sourcing, preparation and counterparty introductions.
-              </p>
-            </div>
-          </section>
-
-          <section className="capital-section">
-            <div className="capital-section__head">
-              <p className="capital-eyebrow">Two Hacoco Businesses</p>
-              <h2>Hacoco Capital and Invest With Hacoco are complementary.</h2>
-            </div>
-            <div className="capital-comparison-cards">
-              <article>
-                <span>Hacoco Capital</span>
-                <h3>Private transactions</h3>
-                <ul>
-                  <li>Capital mandates</li>
-                  <li>Income assets</li>
-                  <li>Development and redevelopment</li>
-                  <li>Dispositions</li>
-                  <li>Special situations</li>
-                </ul>
-              </article>
-              <article>
-                <span>Invest With Hacoco</span>
-                <h3>Property acquisition</h3>
-                <ul>
-                  <li>Market discovery</li>
-                  <li>Residential and land opportunities</li>
-                  <li>Buyer requirements</li>
-                  <li>Market intelligence</li>
-                  <li>Shortlisted acquisition support</li>
-                </ul>
-                <Link className="capital-text-link" href="https://www.investwithhacoco.com">
-                  Visit Invest With Hacoco
-                </Link>
-              </article>
-            </div>
-          </section>
-
-          <section className="capital-section capital-split">
-            <div>
-              <p className="capital-eyebrow">Broker Difference</p>
-              <h2>Not a listing desk. Not a public circulation machine.</h2>
-            </div>
-            <div className="capital-copy-stack">
-              <p>
-                A traditional brokerage process often begins with available supply. Hacoco Capital begins with the transaction problem: what the capital wants, what the owner needs, what the asset can support and which counterparties are worth approaching.
-              </p>
-              <p>
-                Large transactions do not close simply because more people see them. They close when the opportunity is properly prepared and reaches the right counterparty.
-              </p>
-            </div>
-          </section>
-
-          <section className="capital-section">
-            <div className="capital-section__head">
-              <p className="capital-eyebrow">Who We Work With</p>
-              <h2>Clients and counterparties who value fewer, better conversations.</h2>
-            </div>
-            <div className="capital-strategy-grid capital-strategy-grid--compact">
-              {[
-                {
-                  title: "Family offices and UHNI principals",
-                  copy: "Useful where capital needs fewer opportunities, clearer downside review and a private path to suitable counterparties.",
-                },
-                {
-                  title: "Founders and private company owners",
-                  copy: "Useful where real estate decisions sit alongside liquidity events, operating businesses, family requirements or long-hold capital planning.",
-                },
-                {
-                  title: "NRI capital seeking India exposure",
-                  copy: "Useful where local context, documentation sequence, counterparty quality and remote coordination matter before travel or commitment.",
-                },
-                {
-                  title: "Large owners and family-held real estate",
-                  copy: "Useful where a sale, partial exit or capital partner should be prepared before the asset is discussed widely.",
-                },
-                {
-                  title: "Developers and redevelopment partners",
-                  copy: "Useful where land, permissions, residual value, partner capability and capital route need to be assessed together.",
-                },
-                {
-                  title: "Professional intermediaries with real mandates",
-                  copy: "Useful where an adviser has authority, reliable facts and a transaction that needs disciplined counterparty access.",
-                },
-              ].map((item) => (
-                <article key={item.title} className="capital-strategy-card">
-                  <span>Counterparty</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="capital-section capital-leadership">
-            <div>
-              <p className="capital-eyebrow">Leadership</p>
-              <h2>Transaction judgement is personal.</h2>
-              <p>
-                Hacoco Capital is led through direct relationships, selective mandates and senior involvement in private transaction conversations.
-              </p>
-            </div>
-            <div className="capital-leadership__cards">
-              {leadership.map((person) => (
-                <article key={person.name}>
-                  <span>{person.role}</span>
-                  <h3>{person.name}</h3>
-                  <p>{person.focus}</p>
-                  <Link
-                    className="capital-profile-link"
-                    href={person.linkedIn}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    LinkedIn Profile
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="capital-section">
-            <div className="capital-section__head">
-              <p className="capital-eyebrow">Operating Principles</p>
-              <h2>What guides the desk.</h2>
-            </div>
-            <div className="capital-underwriting__grid">
-              {underwritingPillars.map((pillar) => (
-                <article key={pillar.title}>
-                  <span>{pillar.title}</span>
-                  <p>{pillar.copy}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="capital-section">
-            <div className="capital-section__head">
-              <p className="capital-eyebrow">How The Desk Works</p>
-              <h2>From origin to execution support.</h2>
-            </div>
-            <div className="capital-process">
-              {howCapitalWorks.map((step, index) => (
-                <article key={step.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.copy}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="capital-section capital-split">
-            <div>
-              <p className="capital-eyebrow">Commercial Terms</p>
-              <h2>Fees depend on the mandate.</h2>
-            </div>
-            <div className="capital-copy-stack">
-              <p>
-                Commercial arrangements vary by mandate. Hacoco Capital may work on advisory, brokerage, retainer or success-fee terms depending on the nature of the transaction.
-              </p>
-              <p>
-                Commercial terms and potential conflicts are discussed before substantive work begins.
-              </p>
-            </div>
-          </section>
-
-          <section className="capital-section capital-split">
-            <div>
-              <p className="capital-eyebrow">Confidentiality & Status</p>
-              <h2>Disclosure is limited by design.</h2>
-            </div>
-            <div className="capital-copy-stack">
-              <p>
-                Transaction details are shared only where Hacoco has a genuine mandate, appropriate permission and a suitably relevant counterparty.
-              </p>
-              <p>
-                Hacoco Capital is not a fund, lender or regulated investment adviser. It does not promise returns, guarantee capital, provide lending decisions or replace legal, tax, valuation, technical or regulatory advice.
-              </p>
-            </div>
-          </section>
-
-          <section className="capital-section">
-            <div className="capital-section__head">
-              <p className="capital-eyebrow">Scope</p>
-              <h2>Where we are most relevant.</h2>
-            </div>
-            <div className="capital-insight-list">
-              {transactionStrategies.map((strategy) => (
-                <Link key={strategy.slug} href={`/strategies/${strategy.slug}`}>
-                  <span>{strategy.eyebrow}</span>
-                  <h3>{strategy.title}</h3>
-                  <p>{strategy.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <CapitalFooter site={site} />
-        </div>
-      </main>
-    );
-  }
 
   if (site.slug === "advisory" && site.vertical === "real-estate") {
     return (

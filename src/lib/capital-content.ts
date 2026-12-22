@@ -1,322 +1,5 @@
 import type { LeadField } from "./site-config";
 
-export const capitalNav = [
-  { label: "Transactions", href: "/transactions" },
-  { label: "Capital", href: "/capital" },
-  { label: "Family Offices", href: "/family-offices" },
-  { label: "Hospitality", href: "/hospitality" },
-  { label: "Strategies", href: "/strategies" },
-  { label: "Insights", href: "/insights" },
-  { label: "About", href: "/about" },
-] as const;
-
-export const capitalImages = {
-  hero: "/images/hospitality/hotel-exterior.png",
-  hospitalityLobby: "/images/hospitality/hotel-lobby.png",
-  portrait: "/images/team/shivam-sood-restored.png",
-  income: "/images/investor/safdarjung.jpeg",
-  land: "/images/investor/neemrana-land.jpg",
-  development: "/images/investor/haridwar-land.jpg",
-} as const;
-
-export const capitalContextImages = [
-  {
-    src: "/images/investor/baghpat-50-acre-aerial.jpg",
-    eyebrow: "Land / North India",
-    title: "Infrastructure is part of underwriting.",
-    alt: "Aerial view of a large land parcel beside a highway corridor",
-  },
-  {
-    src: "/images/investor/safdarjung.jpeg",
-    eyebrow: "Income / Delhi",
-    title: "The asset is only part of the return.",
-    alt: "Residential property in a mature Delhi neighbourhood",
-  },
-  {
-    src: "/images/investor/dubai-marina.jpg",
-    eyebrow: "Cross-border / Dubai",
-    title: "Local context travels with the capital.",
-    alt: "Dubai skyline and marina viewed across the water",
-  },
-] as const;
-
-export const transactionStrategies = [
-  {
-    slug: "private-acquisitions",
-    eyebrow: "Buy-side",
-    title: "Private Acquisitions",
-    summary:
-      "Mandate-led sourcing for family offices, founders, UHNI buyers and NRI capital seeking qualified real estate opportunities before public noise builds.",
-    focus:
-      "Large residential assets, commercial properties, land positions, redevelopment opportunities and confidential owner conversations.",
-    risk:
-      "The work is not to find more options. It is to reject weak opportunities early, then move only where title, counterparty, pricing and execution path deserve attention.",
-    maySuit:
-      "Family offices, founders, UHNI buyers, NRI principals and advisers with a defined purchase thesis rather than a general property search.",
-    valueDriver:
-      "Scarcity, replacement value, seller context, transaction evidence and future liquidity.",
-    diligence:
-      "Title, ownership authority, comparable transactions, access, possession, tax and legal review, and the credibility of the seller's timeline.",
-    misconception:
-      "Private does not automatically mean better. A private opportunity still has to justify price, documentation risk and exit logic.",
-    decline:
-      "Hacoco may decline where the buyer mandate is vague, the seller is not authorised, pricing is unsupported or the asset requires public marketing rather than a private process.",
-  },
-  {
-    slug: "income-assets",
-    eyebrow: "Cash flow",
-    title: "Income Assets",
-    summary:
-      "Review of leased and leasable real estate where rent quality, tenant profile, lease structure, capital expenditure and exit depth matter more than brochure yield.",
-    focus:
-      "Commercial floors, retail, office, mixed-use assets and residential holdings where income must be understood in context.",
-    risk:
-      "Yield can be misleading when vacancy, lock-in, escalation, fit-out cost, maintenance, compliance and tenant replacement risk are not priced correctly.",
-    maySuit:
-      "Capital seeking income visibility, a defined lease profile and a clearer view of downside than a pure appreciation-led purchase.",
-    valueDriver:
-      "Contracted cash flow, tenant durability, lease structure, escalation, operating cost discipline and exit yield.",
-    diligence:
-      "Lease, tenant credit, WALE, vacancy, deposits, lock-in, escalation, outgoings, building condition, compliance and likely buyer depth at exit.",
-    misconception:
-      "A higher headline yield is not always a better investment. It may simply be compensation for weaker income, shorter certainty or poorer liquidity.",
-    decline:
-      "Hacoco may decline where rent is overstated, lease documents are unclear, tenant replacement is weak or the asset is priced as if risk does not exist.",
-  },
-  {
-    slug: "development-redevelopment",
-    eyebrow: "Value creation",
-    title: "Development & Redevelopment",
-    summary:
-      "Transaction support for owners, developers and capital partners reviewing redevelopment, builder collaboration, plotted development or repositioning opportunities.",
-    focus:
-      "Colonies, corridors and asset situations where permissions, timing, local market depth and partner capability shape the outcome.",
-    risk:
-      "Development upside is only useful when legal position, approvals, cost assumptions, exit market and partner alignment can survive a difficult review.",
-    maySuit:
-      "Owners, developers and capital partners reviewing redevelopment, collaboration, repositioning or value-creation transactions.",
-    valueDriver:
-      "Residual land value, permitted area, construction cost, absorption, partner capability and timing.",
-    diligence:
-      "Title, planning, approvals, saleable area, cost plan, contingency, market absorption, developer track record and exit route.",
-    misconception:
-      "A higher proposed built-up area does not create value if permissions, cost, timeline or demand assumptions are fragile.",
-    decline:
-      "Hacoco may decline where control is fragmented, approvals are unrealistic, economics depend on best-case pricing or the proposed partner lacks capability.",
-  },
-  {
-    slug: "land",
-    eyebrow: "Strategic holding",
-    title: "Land",
-    summary:
-      "Selective sourcing and review of land parcels where patient capital can underwrite title, access, aggregation, infrastructure adjacency and future buyer logic.",
-    focus:
-      "North India corridors, urban expansion zones, logistics adjacency, institutional use cases and family balance-sheet land exposure.",
-    risk:
-      "Land is not liquid by default. The decision must be built around clean records, boundaries, access, zoning, realistic hold period and a credible exit route.",
-    maySuit:
-      "Patient capital, owners and developers evaluating strategic holding, aggregation, infrastructure adjacency or future-use optionality.",
-    valueDriver:
-      "Title clarity, access, frontage, permitted use, infrastructure assumptions, aggregation potential and future buyer logic.",
-    diligence:
-      "Revenue records, title chain, mutation, encumbrances, zoning, land use, road access, boundaries, litigation, approvals and local execution risk.",
-    misconception:
-      "Cheap price per acre can be expensive if title, access, land use or exit liquidity are weak.",
-    decline:
-      "Hacoco may decline where title cannot be reviewed, boundaries are unclear, access is dependent on informal arrangements or the thesis is only corridor speculation.",
-  },
-  {
-    slug: "special-situations",
-    eyebrow: "Complexity",
-    title: "Special Situations",
-    summary:
-      "Confidential review of real estate situations where timing, distress, restructuring, succession, partner exit or incomplete execution creates a potential opening.",
-    focus:
-      "Assets that require careful counterparty handling, private negotiation and senior-level judgement before any capital is exposed.",
-    risk:
-      "Complexity can create entry advantage, but only when downside is visible and the transaction can be documented without ambiguity.",
-    maySuit:
-      "Capital and owners comfortable with complex timing, succession, distress, partner exit, incomplete execution or restructuring-led real estate situations.",
-    valueDriver:
-      "Complexity, mispricing, timing pressure, documentation clarity and the ability to solve a specific transaction problem.",
-    diligence:
-      "Ownership, authority, liabilities, documentation gaps, counterparty incentives, timing, litigation, financing position and execution sequence.",
-    misconception:
-      "Complex does not mean undervalued. Some complexity only reduces the probability of closing.",
-    decline:
-      "Hacoco may decline where the situation is unclear, parties are not aligned, documents are incomplete or value depends on pressure rather than a credible solution.",
-  },
-  {
-    slug: "private-disposition-advisory",
-    eyebrow: "Sell-side",
-    title: "Private Disposition Advisory",
-    summary:
-      "Discreet preparation and buyer-introduction support for owners who want to discuss a sale, capital partner or partial exit without broadcasting the asset.",
-    focus:
-      "Owners, families, developers and corporates with real estate that requires controlled positioning before it reaches prospective capital.",
-    risk:
-      "A weak sale process can damage price discovery. Confidentiality, buyer qualification and narrative discipline matter before conversations begin.",
-    maySuit:
-      "Owners, families, developers and corporates considering a sale, partial exit or capital partner without broad public exposure.",
-    valueDriver:
-      "Preparation quality, buyer qualification, pricing evidence, information control and negotiation discipline.",
-    diligence:
-      "Ownership authority, asset facts, title position, tenancy or possession, pricing support, likely buyer universe and disclosure boundaries.",
-    misconception:
-      "More circulation does not always create more value. For large assets, weak or premature circulation can reduce leverage.",
-    decline:
-      "Hacoco may decline where the owner is not aligned, price expectations cannot be supported or the transaction requires mass brokerage rather than private preparation.",
-  },
-] as const;
-
-export const strategyComparison = [
-  {
-    strategy: "Private Acquisitions",
-    driver: "Scarcity and entry quality",
-    matters: "Replacement value, seller context, title, transaction evidence and liquidity",
-    diligence: "Ownership authority, title, pricing support, access, possession and exit depth",
-    risk: "Overpaying for privacy or weak documentation",
-    counterparty: "Principal buyer, family office, owner, authorised adviser",
-    horizon: "Acquisition-led, hold period varies by mandate",
-  },
-  {
-    strategy: "Income Assets",
-    driver: "Contracted cash flow",
-    matters: "Tenant, lease, WALE, escalation, operating costs and exit yield",
-    diligence: "Lease review, tenant quality, vacancy, compliance and capex",
-    risk: "Income interruption or repricing",
-    counterparty: "Investor, owner, corporate occupier, family office",
-    horizon: "Hold-led, with exit underwritten from day one",
-  },
-  {
-    strategy: "Development & Redevelopment",
-    driver: "Value creation",
-    matters: "Residual land value, approvals, cost, saleable area and absorption",
-    diligence: "Title, planning, construction cost, contingency and partner capability",
-    risk: "Execution and market timing",
-    counterparty: "Owner, developer, capital partner",
-    horizon: "Transaction or project-led",
-  },
-  {
-    strategy: "Land",
-    driver: "Strategic optionality",
-    matters: "Title, access, permitted use, frontage and infrastructure assumptions",
-    diligence: "Revenue records, land use, boundaries, encumbrances and exit liquidity",
-    risk: "Illiquidity and planning uncertainty",
-    counterparty: "Owner, aggregator, developer, patient capital",
-    horizon: "Longer duration",
-  },
-  {
-    strategy: "Special Situations",
-    driver: "Complexity or mispricing",
-    matters: "Counterparty alignment, documentation, timing and path to control",
-    diligence: "Ownership, liabilities, legal review, consent and execution sequence",
-    risk: "Execution failure",
-    counterparty: "Owner, lender, partner, family office, developer",
-    horizon: "Event-led",
-  },
-  {
-    strategy: "Private Disposition Advisory",
-    driver: "Preparation and buyer qualification",
-    matters: "Pricing evidence, disclosure boundaries, buyer universe and negotiation sequence",
-    diligence: "Ownership authority, title, asset facts, buyer qualification and process control",
-    risk: "Weak circulation damaging price discovery",
-    counterparty: "Owner, family, developer, corporate, qualified buyer",
-    horizon: "Sale or capital-partner process",
-  },
-] as const;
-
-export const transactionDesk = {
-  title: "Current Transaction Desk",
-  description:
-    "Active opportunities are shared only when there is a genuine mandate, suitable counterparty fit and permission to discuss details. Public examples are intentionally limited.",
-  emptyState:
-    "No public transaction memoranda are currently open. Qualified counterparties may contact the Private Desk to discuss current requirements.",
-};
-
-export const activeCapitalMandates = {
-  title: "Active Capital Mandates",
-  description:
-    "Hacoco Capital maintains live conversations with private capital only where mandate, ticket size, market and risk appetite are clear enough to act.",
-  emptyState:
-    "Active capital requirements are selectively disclosed where doing so may help identify a suitable opportunity.",
-};
-
-export const underwritingPillars = [
-  {
-    title: "Counterparty Quality",
-    copy:
-      "Who owns, controls or represents the asset, and whether they are capable of closing on the stated terms.",
-  },
-  {
-    title: "Title & Documentation",
-    copy:
-      "What must be reviewed by qualified professionals before capital, exclusivity or price commitment is discussed.",
-  },
-  {
-    title: "Location & Liquidity",
-    copy:
-      "Why this micro-market has depth, who the future buyer or tenant is, and what could restrict exit.",
-  },
-  {
-    title: "Mandate Fit",
-    copy:
-      "Whether the transaction matches ticket size, hold period, income need, appreciation objective and execution complexity.",
-  },
-] as const;
-
-export const underwritingFramework = [
-  {
-    title: "Income asset",
-    items: ["NOI", "Tenant quality", "Lease expiry", "Escalation", "Operating costs", "Vacancy", "Exit yield"],
-  },
-  {
-    title: "Development",
-    items: ["Residual land value", "Approvals", "Construction cost", "Saleable area", "Absorption", "Contingency", "Developer capability"],
-  },
-  {
-    title: "Land",
-    items: ["Title", "Land use", "Access", "Frontage", "Planning", "Infrastructure assumptions", "Exit liquidity"],
-  },
-  {
-    title: "Private acquisition",
-    items: ["Scarcity", "Replacement value", "Seller context", "Transaction evidence", "Title", "Liquidity"],
-  },
-] as const;
-
-export const howCapitalWorks = [
-  {
-    title: "Originate",
-    copy: "Understand the asset, capital requirement, counterparty and objective.",
-  },
-  {
-    title: "Assess",
-    copy: "Review economics, title, documentation, market evidence and transaction fit.",
-  },
-  {
-    title: "Prepare",
-    copy: "Develop the transaction narrative, key materials and qualification criteria.",
-  },
-  {
-    title: "Match",
-    copy: "Approach suitable capital, assets or counterparties selectively.",
-  },
-  {
-    title: "Execute",
-    copy: "Support introductions, diligence, negotiation and transaction progression.",
-  },
-] as const;
-
-export const leadership = [
-  {
-    name: "Shivam Sood",
-    role: "Founder / Private Transactions",
-    focus:
-      "Leads Hacoco's private client and counterparty conversations across real estate acquisition, capital and transaction mandates.",
-    linkedIn: "https://www.linkedin.com/in/shivamso/",
-  },
-] as const;
-
 export const capitalInsights = [
   {
     slug: "private-real-estate-capital-needs-a-mandate-before-a-market",
@@ -522,45 +205,45 @@ export const capitalInsights = [
 
 export const deployCapitalFields: LeadField[] = [
   { name: "name", label: "Name", type: "text", required: true, placeholder: "Your full name" },
-  { name: "organisation", label: "Organisation / family office", type: "text", required: true, placeholder: "Company, family office or self" },
-  { name: "role", label: "Role", type: "text", required: true, placeholder: "Founder, family office, principal, adviser" },
+  { name: "organisation", label: "Company or family office", type: "text", required: true, placeholder: "Company, family office or self" },
+  { name: "role", label: "Your role", type: "text", required: true, placeholder: "Founder, family office, principal, adviser" },
   { name: "email", label: "Email", type: "email", required: true, placeholder: "name@example.com" },
   { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "+91 / +971 / +44" },
-  { name: "primaryLocation", label: "Primary location", type: "text", required: true, placeholder: "Delhi, Dubai, London, Singapore" },
+  { name: "primaryLocation", label: "Where you are based", type: "text", required: true, placeholder: "Delhi, Dubai, London, Singapore" },
   {
     name: "indicativeCapitalRange",
-    label: "Indicative capital range",
+    label: "Rough budget",
     type: "select",
     required: true,
     options: ["INR 25 Cr to 50 Cr", "INR 50 Cr to 100 Cr", "INR 100 Cr to 250 Cr", "INR 250 Cr to 500 Cr", "INR 500 Cr+"],
   },
-  { name: "targetGeography", label: "Target geography", type: "text", required: true, placeholder: "Delhi NCR, North India, pan India, selective" },
+  { name: "targetGeography", label: "Where you want to buy", type: "text", required: true, placeholder: "Delhi NCR, North India, pan India, selective" },
   {
     name: "targetAssetClass",
-    label: "Target asset class",
+    label: "Type of property",
     type: "select",
     required: true,
     options: ["Income asset", "Prime residential", "Land", "Development or redevelopment", "Special situation", "Mixed mandate"],
   },
   {
     name: "objective",
-    label: "Income or appreciation objective",
+    label: "What you want from it",
     type: "select",
     required: true,
     options: ["Income-led", "Appreciation-led", "Capital preservation", "Value creation", "Mixed objective"],
   },
   {
     name: "targetHoldPeriod",
-    label: "Target hold period",
+    label: "How long you would hold it",
     type: "select",
     required: true,
     options: ["1 to 3 years", "3 to 5 years", "5 to 10 years", "10 years+", "Flexible"],
   },
   { name: "timing", label: "Timing", type: "text", required: true, placeholder: "Immediate, 3 months, 6 months, exploratory" },
-  { name: "existingMandateNotes", label: "Existing mandate notes", type: "textarea", placeholder: "Share constraints, preferred structure, markets to avoid or decision criteria.", fullWidth: true },
+  { name: "existingMandateNotes", label: "Anything else we should know", type: "textarea", placeholder: "Share constraints, preferred structure, markets to avoid or decision criteria.", fullWidth: true },
   {
     name: "preferredContactMethod",
-    label: "Preferred contact method",
+    label: "How should we reach you?",
     type: "select",
     options: ["Email", "Phone", "WhatsApp", "Introducer-led call"],
   },
@@ -569,116 +252,96 @@ export const deployCapitalFields: LeadField[] = [
 export const transactionFields: LeadField[] = [
   { name: "name", label: "Name", type: "text", required: true, placeholder: "Your full name" },
   { name: "organisation", label: "Organisation", type: "text", required: true, placeholder: "Owner, developer, adviser, company" },
-  { name: "role", label: "Role", type: "text", required: true, placeholder: "Owner, director, authorised representative" },
+  { name: "role", label: "Your role", type: "text", required: true, placeholder: "Owner, director, authorised representative" },
   { name: "email", label: "Email", type: "email", required: true, placeholder: "name@example.com" },
   { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "+91 / +971 / +44" },
   {
     name: "relationshipToAsset",
-    label: "Relationship to asset",
+    label: "Your link to the property",
     type: "select",
     required: true,
     options: ["Owner", "Developer", "Family representative", "Authorised adviser", "Intermediary", "Other"],
   },
   {
     name: "transactionType",
-    label: "Transaction type",
+    label: "What you want to do",
     type: "select",
     required: true,
     options: ["Sale", "Capital partner", "Joint development", "Partial exit", "Private acquisition", "Other"],
   },
   {
     name: "assetClass",
-    label: "Asset class",
+    label: "Type of property",
     type: "select",
     required: true,
     options: ["Income asset", "Prime residential", "Land", "Development or redevelopment", "Hospitality or mixed-use", "Other"],
   },
-  { name: "broadLocation", label: "Broad location", type: "text", required: true, placeholder: "City, corridor or micro-market" },
-  { name: "indicativeValue", label: "Indicative value", type: "text", required: true, placeholder: "Approximate value or expected ticket size" },
-  { name: "transactionObjective", label: "Transaction objective", type: "textarea", required: true, placeholder: "What outcome are you seeking and why now?", fullWidth: true },
+  { name: "broadLocation", label: "Where it is", type: "text", required: true, placeholder: "City, corridor or micro-market" },
+  { name: "indicativeValue", label: "Rough value", type: "text", required: true, placeholder: "Approximate value or expected ticket size" },
+  { name: "transactionObjective", label: "What outcome do you want?", type: "textarea", required: true, placeholder: "What outcome are you seeking and why now?", fullWidth: true },
   {
     name: "confidentialityLevel",
-    label: "Confidentiality level",
+    label: "How private is this?",
     type: "select",
     required: true,
     options: ["Highly confidential", "Limited circulation", "Can discuss selectively", "Exploratory"],
   },
-  { name: "timeline", label: "Timeline", type: "text", required: true, placeholder: "Immediate, 3 months, 6 months, no fixed timeline" },
-  { name: "shortDescription", label: "Short description", type: "textarea", placeholder: "Add the minimum useful context. Do not upload documents here.", fullWidth: true },
+  { name: "timeline", label: "Timing", type: "text", required: true, placeholder: "Immediate, 3 months, 6 months, no fixed timeline" },
+  { name: "shortDescription", label: "Anything else we should know", type: "textarea", placeholder: "Add the minimum useful context. Do not upload documents here.", fullWidth: true },
 ];
 
 export const memorandumFields: LeadField[] = [
   { name: "name", label: "Name", type: "text", required: true, placeholder: "Your full name" },
-  { name: "companyOrFamilyOffice", label: "Company / family office", type: "text", required: true, placeholder: "Entity or family office name" },
-  { name: "role", label: "Role", type: "text", required: true, placeholder: "Principal, CIO, founder, adviser" },
+  { name: "companyOrFamilyOffice", label: "Company or family office", type: "text", required: true, placeholder: "Entity or family office name" },
+  { name: "role", label: "Your role", type: "text", required: true, placeholder: "Principal, CIO, founder, adviser" },
   { name: "email", label: "Email", type: "email", required: true, placeholder: "name@example.com" },
   { name: "phone", label: "Phone", type: "tel", required: true, placeholder: "+91 / +971 / +44" },
   { name: "location", label: "Location", type: "text", required: true, placeholder: "City and country" },
   {
     name: "indicativeCapitalRange",
-    label: "Indicative capital range",
+    label: "Rough budget",
     type: "select",
     required: true,
     options: ["INR 25 Cr to 50 Cr", "INR 50 Cr to 100 Cr", "INR 100 Cr to 250 Cr", "INR 250 Cr to 500 Cr", "INR 500 Cr+"],
   },
-  { name: "transactionReference", label: "Transaction reference", type: "text", required: true, placeholder: "If shared privately, add reference name or context" },
-  { name: "reasonForInterest", label: "Reason for interest", type: "textarea", required: true, placeholder: "Briefly explain geography, asset class, timing and why the transaction is relevant.", fullWidth: true },
+  { name: "transactionReference", label: "Which deal is it?", type: "text", required: true, placeholder: "If shared privately, add reference name or context" },
+  { name: "reasonForInterest", label: "Why it interests you", type: "textarea", required: true, placeholder: "Briefly explain geography, asset class, timing and why the transaction is relevant.", fullWidth: true },
   {
     name: "privacyAcknowledgement",
-    label: "Consent and privacy acknowledgement",
+    label: "Consent",
     type: "select",
     required: true,
     options: ["I consent to be contacted and understand sensitive documents should not be sent through this form"],
   },
-  { name: "existingRelationship", label: "Existing Hacoco relationship", type: "text", placeholder: "Introducer, prior conversation or none" },
-  { name: "adviserDetails", label: "Adviser details", type: "text", placeholder: "If represented by an adviser, mention firm/name" },
+  { name: "existingRelationship", label: "How you know Hacoco", type: "text", placeholder: "Introducer, prior conversation or none" },
+  { name: "adviserDetails", label: "Your adviser, if any", type: "text", placeholder: "If represented by an adviser, mention firm/name" },
 ];
 
 export type CapitalFormKind = "deploy" | "transaction" | "memorandum";
 
 export const capitalFormCopy: Record<
   CapitalFormKind,
-  {
-    eyebrow: string;
-    title: string;
-    description: string;
-    submitLabel: string;
-    successTitle: string;
-    successMessage: string;
-    fields: LeadField[];
-  }
+  { title: string; description: string; submitLabel: string; success: string; fields: LeadField[] }
 > = {
   deploy: {
-    eyebrow: "Deploy Capital",
-    title: "Share a private capital mandate",
-    description:
-      "For principals and advisers reviewing larger real estate allocations. A clear mandate helps us decide what deserves a private conversation.",
-    submitLabel: "Submit Capital Mandate",
-    successTitle: "Capital mandate received",
-    successMessage:
-      "Hacoco Capital will review the mandate and respond only with a relevant next step.",
+    title: "Tell us what you want to own",
+    description: "Rough answers are fine. They help us decide whether we can be useful.",
+    submitLabel: "Send your brief",
+    success: "We will read your brief and reply if there is a useful next step.",
     fields: deployCapitalFields,
   },
   transaction: {
-    eyebrow: "Discuss A Transaction",
-    title: "Share an opportunity confidentially",
-    description:
-      "For owners, developers and authorised representatives who want to discuss a sale, capital partner, partial exit or private real estate transaction.",
-    submitLabel: "Discuss Transaction",
-    successTitle: "Transaction brief received",
-    successMessage:
-      "The brief has been received. Hacoco Capital will review fit and confidentiality before any next step.",
+    title: "Tell us about your property",
+    description: "Share only what you are comfortable sharing. We can go into detail later.",
+    submitLabel: "Send your brief",
+    success: "We will read your brief and check the fit before we suggest a next step.",
     fields: transactionFields,
   },
   memorandum: {
-    eyebrow: "Request Memorandum",
-    title: "Request access to private materials",
-    description:
-      "Use this only when a transaction has been referenced privately. Documents are not collected or distributed through this public form.",
-    submitLabel: "Request Memorandum",
-    successTitle: "Memorandum request received",
-    successMessage:
-      "Your request has been logged for review. Access is subject to fit, permission and confidentiality.",
+    title: "Ask for the papers on a deal",
+    description: "Use this if we have already spoken to you about a deal. We send papers only with permission.",
+    submitLabel: "Send your request",
+    success: "We will check that we have permission to share the papers, then reply.",
     fields: memorandumFields,
   },
 };

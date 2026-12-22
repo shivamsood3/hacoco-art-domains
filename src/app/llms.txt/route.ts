@@ -1,8 +1,8 @@
 import { advisoryContact, advisoryHomeFaq, advisoryServiceSummaries } from "@/lib/advisory-facts";
 import { headers } from "next/headers";
 
-import { capitalInsights, transactionStrategies } from "@/lib/capital-content";
-import { hospitalityServices } from "@/lib/hospitality-content";
+import { capitalInsights } from "@/lib/capital-content";
+import { capitalQuestions, deals } from "@/lib/capital-pages";
 import { investorBlogPosts, investorInsightsBasePath } from "@/lib/blog";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import {
@@ -89,7 +89,7 @@ function buildRealEstateContent(
     "",
     `- Home: ${baseUrl}`,
     `- About Us: ${baseUrl}/about`,
-    `- Contact Us: ${baseUrl}/contact`,
+    `- Contact Us: ${baseUrl}${site.slug === "capital" ? "/private-desk" : "/contact"}`,
     `- Privacy Policy: ${baseUrl}/privacy`,
     `- Terms of Use: ${baseUrl}/terms`,
   ];
@@ -144,41 +144,25 @@ function buildRealEstateContent(
       "",
       "## What Hacoco Capital does",
       "",
-      "Hacoco Capital is a private real estate capital and transaction advisory desk. It supports two sides of a private transaction: capital seeking opportunity, and opportunity seeking capital.",
+      "Hacoco Capital brings two sides together: capital looking for property, and property looking for capital. It finds, checks and supports private property deals for investors, owners, developers and family offices in India. It is not a fund manager, lender or regulated investment adviser.",
       "",
-      "The desk supports transaction advisory, opportunity assessment, private acquisitions, disposition advisory, capital introductions, sourcing and execution support. Hacoco Capital is not a fund manager, lender or regulated investment adviser.",
+      "## Common questions",
       "",
-      "## Hotel and hospitality practice",
+      ...capitalQuestions.map((item) => `- ${item.question} ${item.answer}`),
       "",
-      "Hacoco Capital advises hotel buyers, sellers, owners, developers and investors on hotel acquisitions, sales and dispositions, greenfield and brownfield development, hotel M&A, valuation and on-ground advisory. Coverage may include operating hotels, resorts, boutique assets, serviced apartments, incomplete projects and hospitality-led mixed-use assets, subject to mandate fit.",
+      "## Pages",
       "",
-      "Hotel work is commercial and transaction advisory. Independent legal, tax, technical, statutory valuation and hospitality-operating specialists remain responsible for their professional opinions where required.",
-      "",
-      "Hacoco Capital works across New Delhi, South Delhi, Delhi NCR and selected Indian private real estate markets. It is designed for larger or more complex mandates rather than high-volume residential brokerage.",
-      "",
-      "## Family office mandates",
-      "",
-      "Hacoco Capital supports family offices, founders, principals and appointed advisers with mandate definition, private origination, opportunity qualification, underwriting organisation, counterparty access and transaction progression. It does not take custody of assets, manage a pooled fund, provide lending decisions or replace independent professional advice.",
-      "",
-      "## Official Capital pages",
-      "",
-      `- Deploy Capital: ${baseUrl}/capital`,
-      `- Family Office Mandates: ${baseUrl}/family-offices`,
-      `- Private Transactions: ${baseUrl}/transactions`,
-      `- Private Desk: ${baseUrl}/private-desk`,
-      `- Hotel & Hospitality Practice: ${baseUrl}/hospitality`,
-      `- Disclaimer: ${baseUrl}/disclaimer`,
-      `- Strategies: ${baseUrl}/strategies`,
+      `- If you have capital: ${baseUrl}/capital`,
+      `- If you have a property: ${baseUrl}/transactions`,
+      `- For family offices: ${baseUrl}/family-offices`,
+      `- Kinds of deal: ${baseUrl}/strategies`,
+      ...deals.map((deal) => `- ${deal.name}: ${baseUrl}/strategies/${deal.slug}`),
       `- Insights: ${baseUrl}/insights`,
-      ...transactionStrategies.map(
-        (strategy) => `- Strategy: ${strategy.title}: ${baseUrl}/strategies/${strategy.slug}`,
-      ),
-      ...hospitalityServices.map(
-        (service) => `- Hospitality service: ${service.title}: ${baseUrl}/hospitality/${service.slug}`,
-      ),
       ...capitalInsights.map(
-        (insight) => `- Insight: ${insight.title}: ${baseUrl}/insights/${insight.slug}`,
+        (insight) => `- ${insight.title}: ${baseUrl}/insights/${insight.slug}`,
       ),
+      `- Hotels: ${baseUrl}/hospitality (handled by Hacoco Advisory, https://hacocoadvisory.com)`,
+      `- Disclaimer: ${baseUrl}/disclaimer`,
       `- Contact: mailto:${site.footer.email}`,
     );
   }

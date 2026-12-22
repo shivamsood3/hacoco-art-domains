@@ -3,13 +3,9 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { CapitalFooter, CapitalHeader } from "@/components/capital-site";
 import { JsonLd } from "@/components/seo-structured-data";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import {
-  capitalCommitteeOutputs,
-  capitalGovernancePrinciples,
-  capitalMandateArchitecture,
   familyOfficeFaq,
   investorFamilyOfficeWorkstreams,
 } from "@/lib/family-office-content";
@@ -18,15 +14,11 @@ import { getSiteConfigFromHeaders } from "@/lib/hostname";
 export async function generateMetadata(): Promise<Metadata> {
   const site = getSiteConfigFromHeaders(await headers());
 
-  if (site.slug === "advisory") return {};
+  if (site.slug !== "investor") return {};
 
-  const capital = site.slug === "capital";
-  const title = capital
-    ? "Family Office Real Estate Mandates | Hacoco Capital"
-    : "Family Office Property Acquisition | Invest With Hacoco";
-  const description = capital
-    ? "Private real estate origination and transaction advisory for family offices reviewing acquisitions, income assets, land, development and special situations in India."
-    : "Mandate-led property and land acquisition support for family offices seeking private opportunities across Delhi, North India, Dubai and selected markets.";
+  const title = "Family Office Property Acquisition | Invest With Hacoco";
+  const description =
+    "Mandate-led property and land acquisition support for family offices seeking private opportunities across Delhi, North India, Dubai and selected markets.";
   const url = `https://${site.primaryDomain}/family-offices`;
 
   return {
@@ -45,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FamilyOfficesPage() {
   const site = getSiteConfigFromHeaders(await headers());
 
-  if (site.slug === "advisory") notFound();
+  if (site.slug !== "investor") notFound();
 
   const url = `https://${site.primaryDomain}/family-offices`;
 
@@ -57,10 +49,7 @@ export default async function FamilyOfficesPage() {
           "@graph": [
             {
               "@type": "Service",
-              name:
-                site.slug === "capital"
-                  ? "Family Office Real Estate Transaction Advisory"
-                  : "Family Office Property Acquisition Support",
+              name: "Family Office Property Acquisition Support",
               url,
               provider: {
                 "@type": "Organization",
@@ -84,110 +73,8 @@ export default async function FamilyOfficesPage() {
           ],
         }}
       />
-      {site.slug === "capital" ? (
-        <CapitalFamilyOfficePage site={site} />
-      ) : (
-        <InvestorFamilyOfficePage site={site} />
-      )}
+      <InvestorFamilyOfficePage site={site} />
     </>
-  );
-}
-
-function CapitalFamilyOfficePage({ site }: { site: ReturnType<typeof getSiteConfigFromHeaders> }) {
-  return (
-    <main className="capital-site capital-inner">
-      <div className="capital-shell">
-        <CapitalHeader activePath="/family-offices" site={site} />
-
-        <section className="capital-page-hero">
-          <p className="capital-eyebrow">Family Office Mandates</p>
-          <h1>Private real estate decisions, organised for principal-level scrutiny.</h1>
-          <p>
-            Hacoco Capital supports family offices, founders and appointed advisers on larger or complex real estate mandates where origination, downside review, information control and execution discipline matter.
-          </p>
-        </section>
-
-        <section className="capital-section capital-split">
-          <div>
-            <p className="capital-eyebrow">Mandate Before Market</p>
-            <h2>Allocation intent determines what deserves attention.</h2>
-          </div>
-          <div className="capital-copy-stack">
-            <p>
-              A family office may be seeking contracted income, inflation-sensitive real assets, strategic land, development upside, legacy ownership or a specific solution for an existing property. Those objectives require different sourcing filters and different downside tests.
-            </p>
-            <p>
-              We begin by documenting the role real estate is expected to play, the capital and time available, the risks the family will not accept and who has authority to advance a transaction. Only then does origination become useful.
-            </p>
-          </div>
-        </section>
-
-        <section className="capital-section">
-          <div className="capital-section__head">
-            <p className="capital-eyebrow">Mandate Architecture</p>
-            <h2>A controlled sequence from objective to execution.</h2>
-          </div>
-          <div className="capital-strategy-grid capital-strategy-grid--compact">
-            {capitalMandateArchitecture.map((item, index) => (
-              <article className="capital-strategy-card" key={item.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="capital-section capital-underwriting">
-          <div>
-            <p className="capital-eyebrow">Investment Committee Readiness</p>
-            <h2>Decision material should separate evidence from assertion.</h2>
-            <p>
-              Hacoco organises transaction information so principals and advisers can see what is known, what is assumed, what remains unresolved and which specialist conclusions are still required.
-            </p>
-          </div>
-          <div className="capital-underwriting__grid">
-            {capitalCommitteeOutputs.map((item, index) => (
-              <article key={item.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="capital-section">
-          <div className="capital-section__head">
-            <p className="capital-eyebrow">Governance</p>
-            <h2>Clear roles protect both discretion and decision quality.</h2>
-          </div>
-          <div className="capital-two-paths capital-two-paths--three">
-            {capitalGovernancePrinciples.map(([title, copy]) => (
-              <article key={title}>
-                <span>Principle</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <FamilyOfficeFaq className="capital" />
-
-        <section className="capital-final-cta">
-          <div>
-            <p className="capital-eyebrow">Private Conversation</p>
-            <h2>Define the mandate before reviewing the market.</h2>
-          </div>
-          <Link className="capital-button" href="/capital">
-            Submit Capital Mandate
-          </Link>
-        </section>
-
-        <CapitalFooter site={site} />
-      </div>
-    </main>
   );
 }
 
@@ -271,7 +158,7 @@ function InvestorFamilyOfficePage({ site }: { site: ReturnType<typeof getSiteCon
           </div>
         </section>
 
-        <FamilyOfficeFaq className="investor" />
+        <FamilyOfficeFaq />
 
         <section className="opportunity-private-cta">
           <div>
@@ -292,16 +179,16 @@ function InvestorFamilyOfficePage({ site }: { site: ReturnType<typeof getSiteCon
   );
 }
 
-function FamilyOfficeFaq({ className }: { className: "capital" | "investor" }) {
+function FamilyOfficeFaq() {
   return (
-    <section className={className === "capital" ? "capital-section" : "investor-section"}>
-      <div className={className === "capital" ? "capital-section__head" : "investor-section-heading"}>
+    <section className="investor-section">
+      <div className="investor-section-heading">
         <div>
-          <p className={className === "capital" ? "capital-eyebrow" : "investor-eyebrow"}>Direct Answers</p>
+          <p className="investor-eyebrow">Direct Answers</p>
           <h2>Questions family offices ask before engagement.</h2>
         </div>
       </div>
-      <div className={className === "capital" ? "capital-faq-list" : "investor-family-office-faq"}>
+      <div className="investor-family-office-faq">
         {familyOfficeFaq.map((item) => (
           <details key={item.question}>
             <summary>{item.question}</summary>
