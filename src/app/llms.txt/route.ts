@@ -1,4 +1,4 @@
-import { advisoryServices } from "@/lib/hospitality-content";
+import { advisoryContact, advisoryHomeFaq, advisoryServiceSummaries } from "@/lib/advisory-facts";
 import { headers } from "next/headers";
 
 import { capitalInsights, transactionStrategies } from "@/lib/capital-content";
@@ -68,7 +68,6 @@ function buildCommodityContent(
     "",
     `- Home: ${baseUrl}`,
     `- About Us: ${baseUrl}/about`,
-    `- Leadership Team: ${baseUrl}/team`,
     `- Contact Us: ${baseUrl}/contact`,
     `- Privacy Policy: ${baseUrl}/privacy`,
     `- Terms of Use: ${baseUrl}/terms`,
@@ -189,22 +188,23 @@ function buildRealEstateContent(
       "",
       "## What Hacoco Advisory does",
       "",
-      "Hacoco Advisory is a director-led hotel advisory practice for owners, investors, developers and operators. It supports hotel acquisitions, sales and dispositions, greenfield and brownfield development, M&A, valuation framing, feasibility and on-ground execution.",
+      "Hacoco Advisory advises owners, investors, developers and family offices on hotel transactions in India. A director handles each mandate from the first call.",
       "",
-      "## Hotel coverage",
+      "## Common questions",
       "",
-      "Coverage may include operating hotels, resorts, boutique assets, serviced apartments, incomplete projects, conversions, repositioning and hospitality-led mixed-use opportunities where the counterparty and information are credible.",
+      ...advisoryHomeFaq.map((item) => `- ${item.question} ${item.answer}`),
       "",
-      "Hacoco helps define the mandate, organise the commercial review, qualify counterparties and coordinate the next transaction step. Independent legal, tax, technical, statutory valuation and hospitality-operating specialists remain responsible for their professional opinions where required.",
+      "## Services",
       "",
-      "## Official hotel advisory pages",
-      "",
-      `- Hotel Advisory: ${baseUrl}/hotel-advisory`,
-      ...advisoryServices.map(
-        (service) => `- Hotel service: ${service.title}: ${baseUrl}/hotel-advisory/${service.slug}`,
+      `- All services: ${baseUrl}/hotel-advisory`,
+      ...advisoryServiceSummaries.map(
+        (service) => `- ${service.name}: ${baseUrl}/hotel-advisory/${service.slug}`,
       ),
-      `- Leadership Team: ${baseUrl}/team`,
-      `- Contact: mailto:${site.footer.email}`,
+      "",
+      "## Contact",
+      "",
+      `- Phone: ${advisoryContact.phoneDisplay}`,
+      `- Email: ${site.footer.email}`,
     );
   }
 

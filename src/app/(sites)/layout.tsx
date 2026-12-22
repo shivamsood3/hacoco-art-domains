@@ -8,14 +8,14 @@ import { getSiteConfigFromHeaders } from "@/lib/hostname";
 import "./globals.css";
 
 const sans = localFont({
-  src: "./fonts/dm-sans-latin.woff2",
+  src: "../fonts/dm-sans-latin.woff2",
   variable: "--font-dm-sans",
   display: "swap",
   weight: "100 1000",
 });
 
 const display = localFont({
-  src: "./fonts/newsreader-latin.woff2",
+  src: "../fonts/newsreader-latin.woff2",
   variable: "--font-newsreader",
   display: "swap",
   weight: "400 600",

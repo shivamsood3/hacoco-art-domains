@@ -1,4 +1,4 @@
-import { advisoryServices } from "@/lib/hospitality-content";
+import { advisoryContact, advisoryServiceSummaries } from "@/lib/advisory-facts";
 import type { SiteConfig } from "@/lib/site-config";
 import { hospitalityServices } from "@/lib/hospitality-content";
 
@@ -18,6 +18,9 @@ export function SeoStructuredData({ site }: { site: SiteConfig }) {
       "@id": organizationId,
       name: site.brand.name,
       url: baseUrl,
+      ...(site.slug === "advisory"
+        ? { legalName: advisoryContact.legalName, telephone: advisoryContact.phone }
+        : {}),
       email: site.footer.email,
       description: site.seo.description,
       knowsAbout: site.seo.keywords,
@@ -164,7 +167,7 @@ function buildServiceSchema(
       site.slug === "capital"
         ? "Private real estate, hotel and hospitality transaction advisory"
         : site.slug === "advisory"
-        ? "Hotel acquisition, development, M&A, valuation and on-ground advisory"
+        ? "Hotel advisory"
         : site.slug === "investor"
         ? "Private real estate investment and acquisition"
         : "Private real estate investment access",
@@ -177,7 +180,7 @@ function buildServiceSchema(
         site.slug === "capital"
           ? "Investors, owners, developers and family offices"
           : site.slug === "advisory"
-          ? "Hotel owners, investors, developers, operators and authorised advisers"
+          ? "Owners, investors and developers"
           : "Property buyers, HNIs, NRIs and private real estate investors",
     },
     provider: {
@@ -197,7 +200,10 @@ function buildRealEstateOfferCatalog(site: SiteConfig): JsonLdValue {
 
   const hospitalityItems =
     site.slug === "capital" || site.slug === "advisory"
-      ? (site.slug === "advisory" ? advisoryServices : hospitalityServices).map((service) => ({
+      ? (site.slug === "advisory"
+          ? advisoryServiceSummaries.map(({ slug, name, lead }) => ({ slug, title: name, summary: lead }))
+          : hospitalityServices
+        ).map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
@@ -216,7 +222,7 @@ function buildRealEstateOfferCatalog(site: SiteConfig): JsonLdValue {
     name:
       site.slug === "capital" || site.slug === "advisory"
         ? site.slug === "advisory"
-          ? "Hotel Advisory Services"
+          ? "What we advise on"
           : "Private Real Estate Strategies"
         : "Property Acquisition Services",
     itemListElement: [

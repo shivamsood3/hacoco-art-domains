@@ -428,7 +428,7 @@ function CommodityTeamPreview() {
           </article>
         ))}
       </div>
-      <Link className="commodity-text-link" href="/team">
+      <Link className="commodity-text-link" href="/about">
         Meet the leadership team
       </Link>
     </section>

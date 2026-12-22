@@ -12,7 +12,6 @@ import type {
 import { CapitalSite } from "./capital-site";
 import { CommoditySiteRenderer } from "./commodity-site-renderer";
 import { InvestorSite } from "./investor-site";
-import { AdvisoryEdition } from "./advisory-edition";
 import { LeadForm } from "./lead-form";
 import { SiteFooter, SiteHeader } from "./site-chrome";
 
@@ -31,10 +30,6 @@ export function SiteRenderer({ site }: SiteRendererProps) {
 
   if (site.slug === "investor") {
     return <InvestorSite site={site} />;
-  }
-
-  if (site.slug === "advisory" && site.vertical === "real-estate") {
-    return <AdvisoryEdition site={site} />;
   }
 
   const focusSection =

@@ -8,36 +8,12 @@ Single Next.js codebase that renders three distinct landing pages by hostname.
 
 ## File Structure
 
-```text
-hacoco-art-domains/
-├── .env.example
-├── README.md
-├── next.config.ts
-├── package.json
-├── src
-│   ├── app
-│   │   ├── api/leads/route.ts
-│   │   ├── blog
-│   │   │   ├── [slug]/page.tsx
-│   │   │   └── page.tsx
-│   │   ├── privacy/page.tsx
-│   │   ├── terms/page.tsx
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components
-│   │   ├── analytics-provider.tsx
-│   │   ├── commodity-site-renderer.tsx
-│   │   ├── lead-form.tsx
-│   │   └── site-renderer.tsx
-│   └── lib
-│       ├── analytics.ts
-│       ├── blog.ts
-│       ├── hostname.ts
-│       ├── leads.ts
-│       ├── resend.ts
-│       └── site-config.ts
-```
+- `src/app/(sites)`: pages for `hacococapital.com` and `investwithhacoco.com`, sharing one root layout.
+- `src/app/(advisory)`: pages for `hacocoadvisory.com`, with their own root layout, fonts and `advisory.css`.
+- `src/app/*`: handlers shared by every domain (lead API, sitemap, robots, manifest, icons).
+- `src/components/advisory`: header, footer, sections and brief form for Hacoco Advisory.
+- `src/lib/advisory-content.ts`, `advisory-facts.ts`, `advisory-mandates.ts`: Hacoco Advisory copy, contact details and the mandates list.
+- `src/lib/site-config.ts`: per-domain config for the other sites, plus lead, sitemap and structured data settings for all.
 
 ## Domain Mapping
 
@@ -45,7 +21,7 @@ hacoco-art-domains/
 - `investwithhacoco.com` uses the South Delhi real estate conversion config.
 - `hacocoadvisory.com` uses the Hacoco Advisory hotel advisory config.
 
-All three domains should point to the same deployment. The app reads the hostname at runtime and renders the matching config from `src/lib/site-config.ts`.
+All three domains should point to the same deployment. For Capital and Invest, the app reads the hostname at runtime and renders the matching config from `src/lib/site-config.ts`. For Advisory, host rules in `next.config.ts` send page requests to the static pages in `src/app/(advisory)/advisory-site`; public URLs do not change. Preview deployments of branches named `advisory-*` show the Advisory site.
 
 ## Routes
 
@@ -54,7 +30,7 @@ All three domains should point to the same deployment. The app reads the hostnam
 - `/privacy` renders domain aware Privacy Policy.
 - `/blog` renders only on `investwithhacoco.com`.
 - `/blog/[slug]` renders South Delhi real estate articles only on `investwithhacoco.com`.
-- `/hotel-advisory` and `/hotel-advisory/[slug]` render the Hacoco Advisory hotel practice and dedicated service pages.
+- `/hotel-advisory` and `/hotel-advisory/[slug]` render the Hacoco Advisory services index and service pages. `/team` redirects to `/about` on this domain.
 - `/archive/commodities` preserves the previous commodity desk content as a no-index archive.
 
 ## Environment Variables
@@ -125,7 +101,7 @@ Email routing:
 4. Add all production domains to that same project.
 5. Update DNS for each domain to the Vercel target shown in the dashboard.
 
-Because the code reads the hostname at runtime, one deployment serves all three websites.
+Because pages are chosen by hostname, one deployment serves all three websites.
 
 ## Cost Controls
 
