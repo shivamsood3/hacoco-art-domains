@@ -1,3 +1,4 @@
+import { advisoryServices } from "@/lib/hospitality-content";
 import { headers } from "next/headers";
 
 import { capitalInsights, transactionStrategies } from "@/lib/capital-content";
@@ -52,7 +53,7 @@ export async function GET() {
     paths.push(
       "/team",
       "/hotel-advisory",
-      ...hospitalityServices.map((service) => `/hotel-advisory/${service.slug}`),
+      ...advisoryServices.map((service) => `/hotel-advisory/${service.slug}`),
     );
   }
 

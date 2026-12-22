@@ -1,3 +1,4 @@
+import { advisoryServices } from "@/lib/hospitality-content";
 import type { SiteConfig } from "@/lib/site-config";
 import { hospitalityServices } from "@/lib/hospitality-content";
 
@@ -196,7 +197,7 @@ function buildRealEstateOfferCatalog(site: SiteConfig): JsonLdValue {
 
   const hospitalityItems =
     site.slug === "capital" || site.slug === "advisory"
-      ? hospitalityServices.map((service) => ({
+      ? (site.slug === "advisory" ? advisoryServices : hospitalityServices).map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",

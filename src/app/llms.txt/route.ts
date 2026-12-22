@@ -1,3 +1,4 @@
+import { advisoryServices } from "@/lib/hospitality-content";
 import { headers } from "next/headers";
 
 import { capitalInsights, transactionStrategies } from "@/lib/capital-content";
@@ -199,7 +200,7 @@ function buildRealEstateContent(
       "## Official hotel advisory pages",
       "",
       `- Hotel Advisory: ${baseUrl}/hotel-advisory`,
-      ...hospitalityServices.map(
+      ...advisoryServices.map(
         (service) => `- Hotel service: ${service.title}: ${baseUrl}/hotel-advisory/${service.slug}`,
       ),
       `- Leadership Team: ${baseUrl}/team`,

@@ -1016,7 +1016,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
             kicker: "Operators & partners",
             title: "Make the transition workable on the ground.",
             copy: "Coordinate local facts, stakeholders, consultants, documents and execution dependencies around the transaction.",
-            href: "/hotel-advisory/hotel-advisory",
+            href: "/hotel-advisory/on-ground",
           },
         ],
       },
@@ -1093,7 +1093,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
       title: "Share your hotel brief",
       description:
         "For owners, investors, developers, operators and authorised advisers seeking hotel acquisition, sale or advisory support.",
-      submitLabel: "Send Hotel Brief",
+      submitLabel: "Send hotel brief",
       leadTag: "ADV-LEAD",
       fields: [
         { name: "name", label: "Name", type: "text", required: true, placeholder: "Your full name" },

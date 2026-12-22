@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() { return [{source:"/hotel-advisory/hotel-advisory",destination:"/hotel-advisory/on-ground",permanent:true}]; },
   async headers() {
     return [
       {

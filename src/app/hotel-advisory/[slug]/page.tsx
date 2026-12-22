@@ -4,18 +4,18 @@ import { notFound } from "next/navigation";
 
 import { HotelAdvisoryPage } from "@/components/hotel-advisory-page";
 import { getSiteConfigFromHeaders } from "@/lib/hostname";
-import { getHospitalityService, hospitalityServices } from "@/lib/hospitality-content";
+import { advisoryServices } from "@/lib/hospitality-content";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  return hospitalityServices.map((service) => ({ slug: service.slug }));
+  return advisoryServices.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const site = getSiteConfigFromHeaders(await headers());
   const { slug } = await params;
-  const service = getHospitalityService(slug);
+  const service = advisoryServices.find(s => s.slug === slug);
 
   if (site.slug !== "advisory" || !service) {
     return {};
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function HotelAdvisoryDetailRoute({ params }: PageProps) {
   const site = getSiteConfigFromHeaders(await headers());
   const { slug } = await params;
-  const service = getHospitalityService(slug);
+  const service = advisoryServices.find(s => s.slug === slug);
 
   if (site.slug !== "advisory" || !service) {
     notFound();

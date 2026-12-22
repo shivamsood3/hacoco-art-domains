@@ -260,3 +260,6 @@ export const hospitalityServices: HospitalityService[] = [
 export function getHospitalityService(slug: string) {
   return hospitalityServices.find((service) => service.slug === slug);
 }
+
+// Capital retains its existing /hospitality/hotel-advisory route.
+export const advisoryServices = hospitalityServices.map(service => service.slug === "hotel-advisory" ? {...service, slug:"on-ground"} : service);

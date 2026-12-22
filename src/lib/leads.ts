@@ -22,13 +22,15 @@ type LeadDeliveryPayload = {
 const protectedFields = new Set(["domain", "leadTag", "companyWebsite"]);
 
 export function validateLeadPayload(payload: Partial<LeadSubmission>): ValidationResult {
+  const hotel=payload.domain==="hacocoadvisory.com" && payload.leadTag==="ADV-LEAD";
+  if(hotel && (!["role","mandateType","notes"].every(k=>typeof payload[k]==="string"&&payload[k]?.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email??"")))return {success:false,message:"Please enter your email, role, mandate type and a short note."};
   if (
     typeof payload.name !== "string" ||
     typeof payload.email !== "string" ||
-    typeof payload.phone !== "string" ||
+    
     !payload.name.trim() ||
     !payload.email.trim() ||
-    !payload.phone.trim()
+    (!hotel && !payload.phone?.trim?.())
   ) {
     return {
       success: false,
