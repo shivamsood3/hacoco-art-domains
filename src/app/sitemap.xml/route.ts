@@ -1,6 +1,8 @@
 import { advisoryServiceSummaries } from "@/lib/advisory-facts";
 import { headers } from "next/headers";
 
+import { dealsPath, digestHref, digests } from "@/lib/hotel-deals";
+
 import { capitalInsights } from "@/lib/capital-content";
 import { deals } from "@/lib/capital-pages";
 import { articleHref, articles, articlesPath } from "@/lib/articles";
@@ -52,14 +54,21 @@ export async function GET() {
     paths.push(
       "/hotel-advisory",
       ...advisoryServiceSummaries.map((service) => `/hotel-advisory/${service.slug}`),
+      dealsPath,
+      ...digests.map(digestHref),
     );
   }
 
   const revised =
     site.slug === "investor"
       ? new Map(articles.map((article) => [articleHref(article), article.updated ?? article.date]))
-      : new Map<string, string>();
-  if (revised.size) revised.set(articlesPath, [...revised.values()].sort().at(-1)!);
+      : new Map(
+          site.slug === "advisory" ? digests.map((digest) => [digestHref(digest), digest.date]) : [],
+        );
+  if (revised.size) {
+    const index = site.slug === "investor" ? articlesPath : dealsPath;
+    revised.set(index, [...revised.values()].sort().at(-1)!);
+  }
 
   const urls = paths
     .map((path) => {

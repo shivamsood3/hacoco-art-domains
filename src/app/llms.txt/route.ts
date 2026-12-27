@@ -1,6 +1,8 @@
 import { advisoryContact, advisoryHomeFaq, advisoryServiceSummaries } from "@/lib/advisory-facts";
 import { headers } from "next/headers";
 
+import { dealsPath, digestHref, digests } from "@/lib/hotel-deals";
+
 import { capitalInsights } from "@/lib/capital-content";
 import { capitalQuestions, deals } from "@/lib/capital-pages";
 import { articleHref, articles, articlesPath } from "@/lib/articles";
@@ -184,6 +186,11 @@ function buildRealEstateContent(
       ...advisoryServiceSummaries.map(
         (service) => `- ${service.name}: ${baseUrl}/hotel-advisory/${service.slug}`,
       ),
+      "",
+      "## Hotel deals",
+      "",
+      `- All hotel deals: ${baseUrl}${dealsPath}`,
+      ...digests.map((digest) => `- ${digest.title}: ${baseUrl}${digestHref(digest)}`),
       "",
       "## Contact",
       "",

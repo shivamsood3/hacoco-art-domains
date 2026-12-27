@@ -6,12 +6,14 @@ import {
   Directory,
   FaqSection,
 } from "@/components/advisory/sections";
+import { DealBoard } from "@/components/advisory/deals";
 import { LiftRide } from "@/components/advisory/lift-ride";
 import { SiteShell } from "@/components/advisory/site-shell";
 import { SeoStructuredData } from "@/components/seo-structured-data";
 import { advisoryServices, directors, mandateSteps } from "@/lib/advisory-content";
 import { advisoryContact, advisoryHomeFaq, advisoryLeads } from "@/lib/advisory-facts";
 import { advisoryMetadata, advisorySite } from "@/lib/advisory-metadata";
+import { dealsPath, digests } from "@/lib/hotel-deals";
 
 import hero from "../../../../public/images/advisory/lobby-green-marble.jpg";
 import workingSession from "../../../../public/images/advisory/process-working-session.jpg";
@@ -98,6 +100,19 @@ export default function AdvisoryHomePage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="split">
+        <div>
+          <h2>Latest hotel deals</h2>
+          <p>Who bought, who signed, and what it means for owners and buyers.</p>
+          <p className="more">
+            <Link className="button" href={dealsPath}>
+              See all hotel deals
+            </Link>
+          </p>
+        </div>
+        <DealBoard deals={digests[0].deals.slice(0, 3)} digest={digests[0]} />
       </section>
 
       <FaqSection items={advisoryHomeFaq} />

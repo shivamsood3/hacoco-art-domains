@@ -888,6 +888,7 @@ export const siteConfigs: Record<string, SiteConfig> = {
     },
     navigation: [
       { label: "Services", href: "/hotel-advisory" },
+      { label: "Hotel deals", href: "/hotel-deals" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
     ],
